@@ -52,7 +52,7 @@ theorem torsion_blocks_ci
     (hCI : TwoState.conicalSet M ⊆ {θ | θ = 0}) :
     ∀ ε, BlockedBelow M (Allowed δ) FC ε := by
   intro ε
-  rintro ⟨A, _⟩
+  rintro ⟨A⟩
   have hstart : θ0 ≤ A.path 0 := hFC A.starts_fc
   have hend : A.path 1 = 0 := hCI A.ends_ci
   rcases exists_cross_forbidden hδ hθ A.cont hstart hend with ⟨t, ht⟩

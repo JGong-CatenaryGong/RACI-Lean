@@ -26,8 +26,8 @@ structure AdmissiblePath (M : TwoState X) (allowed : Set X) (fc : Set X) (ε : �
   stays_allowed : ∀ t, path t ∈ allowed
   below_energy : ∀ t, M.H (path t) 0 0 ≤ ε
 
-/-- 在能量 ε 以下不存在可容许 CI 通道（plan §2.3） -/
+/-- 在能量 ε 以下不存在可容许 CI 通道（plan §2.3；`∃ A, True` 写作 `Nonempty` 消除 linter 警告） -/
 def BlockedBelow (M : TwoState X) (allowed : Set X) (fc : Set X) (ε : ℝ) : Prop :=
-  ¬ ∃ A : AdmissiblePath M allowed fc ε, True
+  ¬ Nonempty (AdmissiblePath M allowed fc ε)
 
 end RACI
