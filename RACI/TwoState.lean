@@ -74,7 +74,18 @@ theorem discr_nonneg (M : TwoState X) (x : X) : 0 ≤ discr M x := by
 /-- M1.2：本征值简并 ⇔ 判别式为零（plan §4.2） -/
 theorem degenerate_iff_discr_zero (M : TwoState X) (x : X) :
     (eigenRoots M x).1 = (eigenRoots M x).2 ↔ discr M x = 0 := by
-  sorry
+  unfold eigenRoots
+  have hd : 0 ≤ discr M x := discr_nonneg M x
+  constructor
+  · intro h
+    have hmul := congrArg (fun t : ℝ => 2 * t) h
+    field_simp at hmul
+    have hs : Real.sqrt (discr M x) = 0 := by nlinarith
+    exact (Real.sqrt_eq_zero hd).mp hs
+  · intro h
+    have hs : Real.sqrt (discr M x) = 0 := (Real.sqrt_eq_zero hd).mpr h
+    rw [hs]
+    ring
 
 /-- M1.2：CI ⇔ 本征值简并（plan §4.2） -/
 theorem ci_iff_degenerate (M : TwoState X) (x : X) :
