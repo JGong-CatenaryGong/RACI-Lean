@@ -19,9 +19,9 @@
 - [x] `finrank ℝ (ℝ × ℝ) = 2` 相关（plan §4.3）— `finrank` 需 `open Module`（本名 `Module.finrank`）
 - [x] 正交补维数（plan §4.3）— `ᗮ` = `Submodule.orthogonal`，需 `[InnerProductSpace ℝ E]`（见记录 1）
 - [ ] `intermediate_value_Icc` / `intermediate_value_uIcc`（plan §5.2）— 证明层，Sprint 3 查
-- [ ] `exp_strictMono`（旧名 `strictMono_exp`）（plan §6.1）— 证明层，Sprint 1 查
-- [ ] `sq_lt_sq` / `sq_lt_sq₀`（plan §6.2）— 证明层，Sprint 1 查
-- [ ] `one_div_lt_one_div_of_lt` / `inv_lt_inv_of_lt`（plan §6.4）— 证明层，Sprint 1 查
+- [x] `exp_strictMono`（旧名 `strictMono_exp`）（plan §6.1）— **已漂移**：现名 `Real.exp_strictMono : StrictMono Real.exp`（见记录 8）
+- [x] `sq_lt_sq` / `sq_lt_sq₀`（plan §6.2）— `sq_lt_sq : a ^ 2 < b ^ 2 ↔ |a| < |b|` 仍在；`sq_lt_sq₀` 不存在
+- [x] `one_div_lt_one_div_of_lt` / `inv_lt_inv_of_lt`（plan §6.4）— 两个都在（签名见记录 8）
 - [ ] `csInf` 特征引理（plan §7.3）— 证明层，Sprint 6 查
 - [x] `sInf (Set ℝ)` 记号与 `(fun θ => |θ|) '' allowed`（plan §7.3）— 语句编译通过
 
@@ -58,3 +58,17 @@
 7. **mathlib 缓存**：`lake exe cache get` 从 CDN（`lakecache.blob.core.windows.net/mathlib4` 等）
    下载 6296 个 olean 文件成功；ProofWidgets 云 release 走 GitHub（`releaseRepo`），
    沙箱内需 ghproxy 代理 + 拉取 release tag（`v0.0.52`）方可完成（见 `proofs/scripts/bootstrap-mathlib.py`）。
+
+## 2026-08-19 — M3 证明层 API（Sprint 1 前） — lead — 结论见下
+
+8. **`exp_strictMono` 已漂移**（plan §6.1 名字过时）。mathlib v4.17.0：
+   - `#check Real.exp_strictMono` → `Real.exp_strictMono : StrictMono Real.exp` ✓
+   - `#check Real.exp_lt_exp` → `Real.exp_lt_exp {x y : ℝ} : Real.exp x < Real.exp y ↔ x < y` ✓
+   - `exp_strictMono` / `strictMono_exp` 均不存在。
+   M3.1 用 `Real.exp_strictMono`（或 `Real.exp_lt_exp.mpr`）。
+9. **M3 其它**：`mul_lt_mul_of_pos_left (bc : b < c) (a0 : 0 < a) : a * b < a * c` ✓；
+   `neg_lt_neg : a < b → -b < -a` ✓；
+   `sq_lt_sq {α} [LinearOrderedRing α] {a b} : a ^ 2 < b ^ 2 ↔ |a| < |b|` ✓（`sq_lt_sq₀` 不存在）；
+   `one_div_lt_one_div_of_lt (ha : 0 < a) (h : a < b) : 1 / b < 1 / a` ✓；
+   `inv_lt_inv_of_lt (hb : 0 < b) (h : b < a) : a⁻¹ < b⁻¹` ✓；
+   `Real.exp_pos` / `Real.exp_ne_zero` ✓。

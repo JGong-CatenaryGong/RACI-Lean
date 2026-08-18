@@ -37,10 +37,10 @@
 
 ## M3 — 速率单调性（Rates/LandauZener.lean, Rates/Barrier.lean；属主 prover_m3）
 
-- [ ] lz_antitone — RACI/Rates/LandauZener.lean — prover_m3 — todo — plan §6.1（exp_strictMono）
-- [ ] lz_probability_antitone_in_gap — RACI/Rates/LandauZener.lean — prover_m3 — todo — plan §6.2（含 `0 < c0` 显式前提）
-- [ ] barrierRate_antitone — RACI/Rates/Barrier.lean — prover_m3 — todo — plan §6.3
-- [ ] lorentzian_antitone_on_norm — RACI/Rates/LandauZener.lean — prover_m3 — todo — plan §6.4（可选）
+- [x] lz_antitone — RACI/Rates/LandauZener.lean — prover_m3 — done — plan §6.1；commit 1024b69
+- [x] lz_probability_antitone_in_gap — RACI/Rates/LandauZener.lean — prover_m3 — done — plan §6.2；commit fe1afdc
+- [x] barrierRate_antitone — RACI/Rates/Barrier.lean — prover_m3 — done — plan §6.3；commit e559dc6
+- [x] lorentzian_antitone_on_norm — RACI/Rates/LandauZener.lean — prover_m3 — done — plan §6.4（可选）；commit 1450e7e
 
 ## M4 — 组合主定理与最小实例（Jablonski.lean, Main.lean；属主 prover_m4）
 
@@ -67,3 +67,8 @@ M4.1 quantumYield_strictMono_of_knr_lt ─► M4.2 raci_emission_enhancement ─
 ## 验证记录
 
 （verifier 每次 PASS 在这里留一行：日期 / 文件 / 定理 / check.sh 与 axioms.sh 结果 / commit hash）
+
+- 2026-08-19 / RACI/Rates/LandauZener.lean / RACI.lz_antitone / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 1024b69 — 备注：子代理 spawn 基础设施故障，verifier/prover 由 lead 代为执行同等验证步骤
+- 2026-08-19 / RACI/Rates/Barrier.lean / RACI.barrierRate_antitone / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / e559dc6 — 同上
+- 2026-08-19 / RACI/Rates/LandauZener.lean / RACI.lz_probability_antitone_in_gap / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / fe1afdc — 同上
+- 2026-08-19 / RACI/Rates/LandauZener.lean / RACI.lorentzian_antitone_on_norm / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 1450e7e — 同上
