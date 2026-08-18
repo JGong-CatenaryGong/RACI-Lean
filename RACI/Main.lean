@@ -69,6 +69,13 @@ theorem torsion_raci_emission_enhancement
     (hkr_pos : 0 < kr) :
     quantumYield kr (barrierRate A β (accessGap (Allowed δ))) >
       quantumYield kr (barrierRate A β (accessGap Set.univ)) := by
-  sorry
+  apply raci_emission_enhancement
+  · rfl
+  · exact torsion_knr_lt hA hβ hδ
+  · exact hkr_pos
+  · unfold barrierRate
+    exact mul_nonneg hA.le (le_of_lt (Real.exp_pos (-(β * accessGap Set.univ))))
+  · unfold barrierRate
+    exact mul_nonneg hA.le (le_of_lt (Real.exp_pos (-(β * accessGap (Allowed δ)))))
 
 end RACI
