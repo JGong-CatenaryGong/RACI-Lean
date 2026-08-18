@@ -65,7 +65,9 @@ def torsionH (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 
 /-- M2.3：torsionH 的对称性（逐分量；plan §5.4） -/
 theorem torsionH_symm : ∀ θ, Matrix.IsSymm (torsionH θ) := by
-  sorry
+  intro θ
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [torsionH, Matrix.transpose]
 
 /-- M2.3：torsionH 的连续性（分量是恒等与负恒等；plan §5.4） -/
 theorem torsionH_cont : Continuous torsionH := by
