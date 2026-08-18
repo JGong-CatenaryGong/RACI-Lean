@@ -60,7 +60,7 @@ theorem torsion_knr_lt
     {A β δ : ℝ} (hA : 0 < A) (hβ : 0 < β) (hδ : 0 < δ) :
     barrierRate A β (accessGap (Allowed δ)) <
       barrierRate A β (accessGap Set.univ) := by
-  sorry
+  exact barrierRate_antitone hA hβ (accessGap_lt hδ)
 
 /-- M4.5：第一个完整 RACI 实例定理（plan §7.5；`#print axioms` 必须干净） -/
 theorem torsion_raci_emission_enhancement
