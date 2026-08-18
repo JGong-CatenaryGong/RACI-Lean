@@ -52,7 +52,18 @@ theorem linearized_discr (gv hv t : ℝ) :
 theorem linearized_gap (gv hv t : ℝ) :
     let e := eigenRootsMat (linearized gv hv t)
     e.1 - e.2 = 2 * |t| * Real.sqrt (gv ^ 2 + hv ^ 2) := by
-  sorry
+  dsimp [eigenRootsMat]
+  have hsq : Real.sqrt (4 * t ^ 2 * (gv ^ 2 + hv ^ 2)) =
+      2 * |t| * Real.sqrt (gv ^ 2 + hv ^ 2) := by
+    rw [show 4 * t ^ 2 * (gv ^ 2 + hv ^ 2) = (2 * t) ^ 2 * (gv ^ 2 + hv ^ 2) by ring]
+    rw [Real.sqrt_mul (sq_nonneg (2 * t)) (gv ^ 2 + hv ^ 2)]
+    rw [Real.sqrt_sq_eq_abs, abs_mul]
+    norm_num
+  have hdiscr : (linearized gv hv t 0 0 - linearized gv hv t 1 1) ^ 2
+      + 4 * (linearized gv hv t 0 1) ^ 2
+      = 4 * t ^ 2 * (gv ^ 2 + hv ^ 2) := linearized_discr gv hv t
+  rw [hdiscr, hsq]
+  ring
 
 /-- M1.4 推论：非零 t 与非零劈裂方向下能隙为正（M6 几何相位前置；plan §4.4） -/
 theorem linearized_gap_pos (gv hv t : ℝ) (ht : t ≠ 0) (hgh : gv ^ 2 + hv ^ 2 ≠ 0) :
