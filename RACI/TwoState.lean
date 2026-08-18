@@ -49,7 +49,21 @@ noncomputable def eigenRoots (M : TwoState X) (x : X) : ℝ × ℝ :=
 /-- M1.1：判别式零 ⇔ CI 条件（plan §4.1，验收清单 §4.5 第 1 项） -/
 theorem discr_eq_zero_iff_ci (M : TwoState X) (x : X) :
     discr M x = 0 ↔ a M x = d M x ∧ b M x = 0 := by
-  sorry
+  unfold discr
+  constructor
+  · intro h
+    have h1 : 0 ≤ (a M x - d M x) ^ 2 := sq_nonneg (a M x - d M x)
+    have h2 : 0 ≤ 4 * (b M x) ^ 2 := mul_nonneg (by norm_num) (sq_nonneg (b M x))
+    have hsq1 : (a M x - d M x) ^ 2 = 0 := by nlinarith
+    have hsq2 : 4 * (b M x) ^ 2 = 0 := by nlinarith
+    have had : a M x = d M x := sub_eq_zero.mp (sq_eq_zero_iff.mp hsq1)
+    have hb : b M x = 0 := by
+      rcases mul_eq_zero.mp hsq2 with h4 | hb2
+      · norm_num at h4
+      · exact sq_eq_zero_iff.mp hb2
+    exact ⟨had, hb⟩
+  · rintro ⟨had, hb⟩
+    simp [had, hb]
 
 /-- M1.2：判别式非负（plan §4.2） -/
 theorem discr_nonneg (M : TwoState X) (x : X) : 0 ≤ discr M x := by
