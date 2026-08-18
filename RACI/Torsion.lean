@@ -81,6 +81,18 @@ theorem torsionH_cont : Continuous torsionH := by
 /-- M2.3：torsionH 的 CI 集恰为 {0}（plan §5.4） -/
 theorem torsionH_conicalSet :
     TwoState.conicalSet (⟨torsionH, torsionH_symm, torsionH_cont⟩ : TwoState ℝ) = {0} := by
-  sorry
+  ext θ
+  constructor
+  · intro hθ
+    have hθθ : θ = -θ := by
+      simpa [TwoState.a, TwoState.d, torsionH] using hθ.1
+    have hθ0 : θ = 0 := by linarith
+    simpa using hθ0
+  · intro hθ
+    have hθ0 : θ = 0 := by
+      simpa using hθ
+    constructor
+    · simp [TwoState.a, TwoState.d, torsionH, hθ0]
+    · simp [TwoState.b, torsionH]
 
 end RACI
