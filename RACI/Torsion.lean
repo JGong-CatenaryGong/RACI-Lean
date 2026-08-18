@@ -1,0 +1,55 @@
+import Mathlib
+import RACI.Accessibility
+
+/-!
+# RACI M2 — Torsion：扭转角模型与路径阻断定理
+
+来源：plan.md §5.1–§5.4。
+状态：**SKELETON** —— 语句从 plan.md 转写；与草稿的差异：
+`torsion_blocks_ci` 中 FC 作为 `Set ℝ` 变量（plan §5.1 说 FC 具体定义在使用处给出；
+M2.3 实例里 FC 不参与）。
+属主：prover_m2（独占文件）。
+-/
+
+open TwoState
+
+namespace RACI
+
+/-- 允许构型：|θ| ≥ δ（聚集相；CI 位于 θ=0，plan §5.1） -/
+def Allowed (δ : ℝ) : Set ℝ := {θ | δ ≤ |θ|}
+
+/-- M2.1：IVT 穿越引理 —— 从 θ≥θ0 连续走到 0 必经过 |θ| < δ（plan §5.2） -/
+theorem exists_cross_forbidden
+    {δ θ0 : ℝ} (hδ : 0 < δ) (hθ : δ < θ0)
+    {γ : ℝ → ℝ} (hγ : Continuous γ)
+    (h0 : θ0 ≤ γ 0) (h1 : γ 1 = 0) :
+    ∃ t : ℝ, |γ t| < δ := by
+  sorry
+
+/-- M2.2：torsion 约束阻断所有 FC→CI 路径（对所有 ε 成立；plan §5.3） -/
+theorem torsion_blocks_ci
+    {M : TwoState ℝ} {FC : Set ℝ} {δ θ0 : ℝ}
+    (hδ : 0 < δ) (hθ : δ < θ0)
+    (hFC : FC ⊆ {θ | θ0 ≤ θ})
+    (hCI : TwoState.conicalSet M ⊆ {θ | θ = 0}) :
+    ∀ ε, BlockedBelow M (Allowed δ) FC ε := by
+  sorry
+
+/-- M2.3：对角 torsion Hamiltonian：H(θ) = diag(θ, -θ)，CI 在 θ=0，能隙 2|θ|（plan §5.4） -/
+def torsionH (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![θ, 0; 0, -θ]
+
+/-- M2.3：torsionH 的对称性（逐分量；plan §5.4） -/
+theorem torsionH_symm : ∀ θ, Matrix.IsSymm (torsionH θ) := by
+  sorry
+
+/-- M2.3：torsionH 的连续性（分量是恒等与负恒等；plan §5.4） -/
+theorem torsionH_cont : Continuous torsionH := by
+  sorry
+
+/-- M2.3：torsionH 的 CI 集恰为 {0}（plan §5.4） -/
+theorem torsionH_conicalSet :
+    TwoState.conicalSet (⟨torsionH, torsionH_symm, torsionH_cont⟩ : TwoState ℝ) = {0} := by
+  sorry
+
+end RACI

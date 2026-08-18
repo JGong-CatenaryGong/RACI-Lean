@@ -1,0 +1,68 @@
+# RACI 证明任务板（状态唯一真源）
+
+- 状态词汇：`todo`（未开始）→ `stmt`（语句已校准且编译）→ `proving`（证明中）→
+  `review`（已交 verifier）→ `done`（verifier PASS 且已提交）。
+- 行格式：`- [ ] 定理 — 文件 — 属主 — 状态 — 备注`。
+- **打勾（`[x]`）只允许发生在 verifier PASS 之后**，由 lead 执行；工人不得自行打勾。
+- Sprint 顺序与并行边界见 plan.md §9；验收标准见 §4.5 / §5.5 / §6.5 / §7.7。
+- 语句骨架当前为**未校准草稿**：所有 `RACI/*.lean` 均带 `by sorry`，先完成 Sprint 0。
+
+## Sprint 0 — 环境与语句校准（api_researcher + lead）
+
+- [ ] 安装 Lean 工具链（elan + `leanprover/lean4:v4.17.0`），`lake exe cache get` 拉 mathlib 缓存
+- [ ] 确认/修正 `lean-toolchain` 与 `lakefile.toml` 的 mathlib rev（以当前 release 分支为准）
+- [ ] 全部骨架语句 `lake build` 通过（现状：未校准，必然有漂移）
+- [ ] 待校准清单逐条写入 `proofs/API-NOTES.md`（§4.1/4.2/4.3/5.2/6.1/6.2/7.3 相关 lemma 名）
+
+## M1 — 锥形交叉代数内核（TwoState.lean, Branching.lean；属主 prover_m1）
+
+- [ ] discr_eq_zero_iff_ci — RACI/TwoState.lean — prover_m1 — todo — plan §4.1
+- [ ] discr_nonneg — RACI/TwoState.lean — prover_m1 — todo — plan §4.2
+- [ ] degenerate_iff_discr_zero — RACI/TwoState.lean — prover_m1 — todo — plan §4.2
+- [ ] ci_iff_degenerate — RACI/TwoState.lean — prover_m1 — todo — plan §4.2
+- [ ] finrank_branching_eq_two — RACI/Branching.lean — prover_m1 — todo — plan §4.3（线性层余维 2）
+- [ ] finrank_branching_eq_two 的二维显式实例 — RACI/Branching.lean — prover_m1 — todo — plan §4.3 验收
+- [ ] linearized_discr — RACI/Branching.lean — prover_m1 — todo — plan §4.4（ring_nf）
+- [ ] linearized_gap — RACI/Branching.lean — prover_m1 — todo — plan §4.4（sqrt/abs 处理）
+- [ ] linearized_gap_pos — RACI/Branching.lean — prover_m1 — todo — plan §4.4 推论
+
+## M2 — 几何约束阻断 CI 路径（Accessibility.lean, Torsion.lean；属主 prover_m2）
+
+- [ ] AdmissiblePath / BlockedBelow 定义校准 — RACI/Accessibility.lean — prover_m2 — todo — plan §2.3
+- [ ] exists_cross_forbidden — RACI/Torsion.lean — prover_m2 — todo — plan §5.2（IVT）
+- [ ] torsion_blocks_ci — RACI/Torsion.lean — prover_m2 — todo — plan §5.3
+- [ ] torsionH_symm / torsionH_cont — RACI/Torsion.lean — prover_m2 — todo — plan §5.4
+- [ ] torsionH_conicalSet — RACI/Torsion.lean — prover_m2 — todo — plan §5.4
+
+## M3 — 速率单调性（Rates/LandauZener.lean, Rates/Barrier.lean；属主 prover_m3）
+
+- [ ] lz_antitone — RACI/Rates/LandauZener.lean — prover_m3 — todo — plan §6.1（exp_strictMono）
+- [ ] lz_probability_antitone_in_gap — RACI/Rates/LandauZener.lean — prover_m3 — todo — plan §6.2（含 `0 < c0` 显式前提）
+- [ ] barrierRate_antitone — RACI/Rates/Barrier.lean — prover_m3 — todo — plan §6.3
+- [ ] lorentzian_antitone_on_norm — RACI/Rates/LandauZener.lean — prover_m3 — todo — plan §6.4（可选）
+
+## M4 — 组合主定理与最小实例（Jablonski.lean, Main.lean；属主 prover_m4）
+
+- [ ] quantumYield_strictMono_of_knr_lt — RACI/Jablonski.lean — prover_m4 — todo — plan §7.1
+- [ ] raci_emission_enhancement — RACI/Jablonski.lean — prover_m4 — todo — plan §7.2
+- [ ] accessGap_univ — RACI/Main.lean — prover_m4 — todo — plan §7.3 L1（sInf）
+- [ ] accessGap_allowed — RACI/Main.lean — prover_m4 — todo — plan §7.3 L2
+- [ ] accessGap_lt — RACI/Main.lean — prover_m4 — todo — plan §7.3 L3
+- [ ] torsion_knr_lt — RACI/Main.lean — prover_m4 — todo — plan §7.4
+- [ ] torsion_raci_emission_enhancement — RACI/Main.lean — prover_m4 — todo — plan §7.5；`#print axioms` 干净
+
+## 依赖图（并行边界，plan.md §8）
+
+```text
+M1.1 discr_eq_zero_iff_ci ─┬─► M1.2 ci_iff_degenerate
+                           └─► M1.4 linearized_gap（M6 前置）
+M1.3 finrank_branching_eq_two（与主链解耦，可并行）
+M2.1 exists_cross_forbidden ─► M2.2 torsion_blocks_ci ─► M2.3 torsionH_conicalSet
+M3.1 lz_antitone ─┬─► M3.2 lz_probability_antitone_in_gap
+                  └─► M3.3 barrierRate_antitone ─► M4.4 torsion_knr_lt
+M4.1 quantumYield_strictMono_of_knr_lt ─► M4.2 raci_emission_enhancement ─► M4.5
+```
+
+## 验证记录
+
+（verifier 每次 PASS 在这里留一行：日期 / 文件 / 定理 / check.sh 与 axioms.sh 结果 / commit hash）

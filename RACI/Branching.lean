@@ -1,0 +1,53 @@
+import Mathlib
+import RACI.TwoState
+
+/-!
+# RACI M1 — Branching：branching space、余维 2（线性层）、线性劈裂
+
+来源：plan.md §4.3、§4.4。
+状态：**SKELETON** —— 语句从 plan.md 转写；两处与草稿的有意差异：
+1. `finrank_branching_eq_two` 中 `F` 按 plan §4.5 风险回退"先作为任意连续线性映射陈述"（fderiv 版保留）。
+2. plan §4.4 草稿把 `eigenRoots` 直接用于矩阵；骨架引入 `eigenRootsMat`（矩阵级对应），
+   语义等价（TwoState.eigenRoots 是其在 (H x) 上的特例）。
+属主：prover_m1（独占文件）。
+-/
+
+open TwoState
+
+/-- 简并条件映射 F(x) = (a(x) - d(x), b(x)) 的 fderiv -/
+noncomputable def F (M : TwoState X) (x : X) : X →L[ℝ] (ℝ × ℝ) :=
+  fderiv ℝ (fun y => (TwoState.a M y - TwoState.d M y, TwoState.b M y)) x
+
+/-- M1.3：branching space（ker F 的正交补）维数为 2（线性层的余维 2；plan §4.3） -/
+theorem finrank_branching_eq_two
+    (M : TwoState X) [FiniteDimensional ℝ X]
+    (x : X) (hreg : Function.Surjective (F M x)) :
+    finrank ℝ (LinearMap.ker (F M x))ᗮ = 2 := by
+  sorry
+
+/-- 线性化两态矩阵：g 方向对角差，h 方向耦合（plan §4.4） -/
+def linearized (gv hv t : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![t * gv, t * hv; t * hv, -(t * gv)]
+
+/-- 矩阵版本的判别式本征值对（plan §4.4 草稿将 eigenRoots 用于矩阵；见文件头注 2） -/
+noncomputable def eigenRootsMat (M : Matrix (Fin 2) (Fin 2) ℝ) : ℝ × ℝ :=
+  (((M 0 0 + M 1 1) + Real.sqrt ((M 0 0 - M 1 1) ^ 2 + 4 * (M 0 1) ^ 2)) / 2,
+   ((M 0 0 + M 1 1) - Real.sqrt ((M 0 0 - M 1 1) ^ 2 + 4 * (M 0 1) ^ 2)) / 2)
+
+/-- M1.4：线性化矩阵的判别式恒等式（纯多项式，ring_nf；plan §4.4） -/
+theorem linearized_discr (gv hv t : ℝ) :
+    (linearized gv hv t 0 0 - linearized gv hv t 1 1) ^ 2
+      + 4 * (linearized gv hv t 0 1) ^ 2
+      = 4 * t ^ 2 * (gv ^ 2 + hv ^ 2) := by
+  sorry
+
+/-- M1.4：沿 branching 方向的能级劈裂（plan §4.4；sqrt (t^2) = |t|） -/
+theorem linearized_gap (gv hv t : ℝ) :
+    let e := eigenRootsMat (linearized gv hv t)
+    e.1 - e.2 = 2 * |t| * Real.sqrt (gv ^ 2 + hv ^ 2) := by
+  sorry
+
+/-- M1.4 推论：非零 t 与非零劈裂方向下能隙为正（M6 几何相位前置；plan §4.4） -/
+theorem linearized_gap_pos (gv hv t : ℝ) (ht : t ≠ 0) (hgh : gv ^ 2 + hv ^ 2 ≠ 0) :
+    0 < 2 * |t| * Real.sqrt (gv ^ 2 + hv ^ 2) := by
+  sorry

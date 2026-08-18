@@ -1,0 +1,41 @@
+import Mathlib
+
+/-!
+# RACI M3 — LandauZener：LZ 概率单调性
+
+来源：plan.md §6.1、§6.2、§6.4。
+状态：**SKELETON** —— 语句从 plan.md 转写；与草稿的差异：
+§6.2 按 plan 证明步骤的要求把 `0 < c0` 写成显式前提（骨架已加入 `(hc0 : 0 < c0)`）。
+属主：prover_m3（独占文件）。
+-/
+
+namespace RACI
+
+/-- Landau-Zener 型概率：P = exp(-(c * a))（常数已吸收进 c；plan §6.1） -/
+noncomputable def lzProbability (c a : ℝ) : ℝ :=
+  Real.exp (-(c * a))
+
+/-- M3.1：抽象指数函数反单调（exp_strictMono；plan §6.1） -/
+theorem lz_antitone (hc : 0 < c) {a b : ℝ} (hab : a < b) :
+    lzProbability c b < lzProbability c a := by
+  sorry
+
+/-- M3.2：LZ 概率关于能隙平方反单调（plan §6.2；`0 < c0` 为显式前提） -/
+theorem lz_probability_antitone_in_gap
+    {Δ1 Δ2 v F c0 : ℝ}
+    (hv : 0 < v) (hF : 0 < F) (hc0 : 0 < c0)
+    (hΔ0 : 0 ≤ Δ1) (hΔ : Δ1 < Δ2) :
+    lzProbability (c0 / (v * F)) (Δ2 ^ 2) <
+      lzProbability (c0 / (v * F)) (Δ1 ^ 2) := by
+  sorry
+
+/-- M3.4（可选）：FGR 洛伦兹线型关于能隙的反单调（plan §6.4） -/
+noncomputable def lorentzian (σ x : ℝ) : ℝ :=
+  1 / (1 + (x / σ) ^ 2)
+
+theorem lorentzian_antitone_on_norm
+    (hσ : 0 < σ) {x y : ℝ} (hx : 0 ≤ x) (hxy : x < y) :
+    lorentzian σ y < lorentzian σ x := by
+  sorry
+
+end RACI

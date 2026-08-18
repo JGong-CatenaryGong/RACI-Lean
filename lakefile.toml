@@ -1,0 +1,18 @@
+[package]
+name = "ChemLean"
+version = "0.1.0"
+
+# RACI 形式化项目（plan.md）。M1–M4 只需 mathlib。
+# PhysLibAlpha（plan.md §1.2/§2.1）在 M5+ 需要时追加：
+#
+# [[require]]
+# name = "physlib"
+# git = "https://github.com/leanprover-community/physlib.git"
+# rev = "<branch>"
+#
+# 注意：mathlib 的 rev 必须与 lean-toolchain 匹配（release 分支命名一致）；
+# Sprint 0 需确认当前 release 分支（plan.md §10.5）。
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.17.0"
