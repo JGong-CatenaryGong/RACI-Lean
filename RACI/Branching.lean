@@ -29,7 +29,25 @@ theorem finrank_branching_eq_two
     {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
     (F' : Y →L[ℝ] (ℝ × ℝ)) (hreg : Function.Surjective F') :
     finrank ℝ (LinearMap.ker F')ᗮ = 2 := by
-  sorry
+  let f : Y →ₗ[ℝ] (ℝ × ℝ) := F'.toLinearMap
+  change finrank ℝ (LinearMap.ker f)ᗮ = 2
+  have hsurj : Function.Surjective f := by
+    simpa [f] using hreg
+  have hrange : LinearMap.range f = ⊤ := (LinearMap.range_eq_top).mpr hsurj
+  have hfin1 : finrank ℝ (LinearMap.range f) = finrank ℝ (ℝ × ℝ) := by
+    rw [hrange]
+    exact finrank_top ℝ (ℝ × ℝ)
+  have hfin2 : finrank ℝ (ℝ × ℝ) = 2 := by
+    rw [Module.finrank_prod, Module.finrank_self ℝ]
+  have hrn : finrank ℝ (LinearMap.range f) + finrank ℝ (LinearMap.ker f) = finrank ℝ Y :=
+    LinearMap.finrank_range_add_finrank_ker f
+  have horth : finrank ℝ (LinearMap.ker f) + finrank ℝ (LinearMap.ker f)ᗮ = finrank ℝ Y :=
+    Submodule.finrank_add_finrank_orthogonal (LinearMap.ker f)
+  have hmain : finrank ℝ (LinearMap.ker f)ᗮ = finrank ℝ (LinearMap.range f) := by omega
+  calc
+    finrank ℝ (LinearMap.ker f)ᗮ = finrank ℝ (LinearMap.range f) := hmain
+    _ = finrank ℝ (ℝ × ℝ) := hfin1
+    _ = 2 := hfin2
 
 /-- 线性化两态矩阵：g 方向对角差，h 方向耦合（plan §4.4） -/
 def linearized (gv hv t : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
