@@ -68,4 +68,8 @@ theorem linearized_gap (gv hv t : ℝ) :
 /-- M1.4 推论：非零 t 与非零劈裂方向下能隙为正（M6 几何相位前置；plan §4.4） -/
 theorem linearized_gap_pos (gv hv t : ℝ) (ht : t ≠ 0) (hgh : gv ^ 2 + hv ^ 2 ≠ 0) :
     0 < 2 * |t| * Real.sqrt (gv ^ 2 + hv ^ 2) := by
-  sorry
+  have ht' : 0 < |t| := abs_pos.mpr ht
+  have hX : 0 ≤ gv ^ 2 + hv ^ 2 := add_nonneg (sq_nonneg gv) (sq_nonneg hv)
+  have hXpos : 0 < gv ^ 2 + hv ^ 2 := lt_of_le_of_ne hX (Ne.symm hgh)
+  have hsqrt : 0 < Real.sqrt (gv ^ 2 + hv ^ 2) := Real.sqrt_pos.mpr hXpos
+  exact mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2) ht') hsqrt
