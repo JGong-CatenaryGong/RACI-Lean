@@ -44,8 +44,8 @@
 
 ## M4 — 组合主定理与最小实例（Jablonski.lean, Main.lean；属主 prover_m4）
 
-- [ ] quantumYield_strictMono_of_knr_lt — RACI/Jablonski.lean — prover_m4 — todo — plan §7.1
-- [ ] raci_emission_enhancement — RACI/Jablonski.lean — prover_m4 — todo — plan §7.2
+- [x] quantumYield_strictMono_of_knr_lt — RACI/Jablonski.lean — prover_m4 — done — plan §7.1；commit 088be40
+- [x] raci_emission_enhancement — RACI/Jablonski.lean — prover_m4 — done — plan §7.2；commit 8c1a902
 - [ ] accessGap_univ — RACI/Main.lean — prover_m4 — todo — plan §7.3 L1（sInf）
 - [ ] accessGap_allowed — RACI/Main.lean — prover_m4 — todo — plan §7.3 L2
 - [ ] accessGap_lt — RACI/Main.lean — prover_m4 — todo — plan §7.3 L3
@@ -81,3 +81,5 @@ M4.1 quantumYield_strictMono_of_knr_lt ─► M4.2 raci_emission_enhancement ─
 - 2026-08-19 / RACI/Torsion.lean / RACI.torsionH_symm / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / ac84f98 — 同上
 - 2026-08-19 / RACI/Torsion.lean / RACI.torsionH_cont / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 2a0bda6 — 同上
 - 2026-08-19 / RACI/Torsion.lean / RACI.torsionH_conicalSet / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / baa1692 — 同上
+- 2026-08-19 / RACI/Jablonski.lean / RACI.quantumYield_strictMono_of_knr_lt / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 088be40 — 同上
+- 2026-08-19 / RACI/Jablonski.lean / RACI.raci_emission_enhancement / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 8c1a902 — 同上
