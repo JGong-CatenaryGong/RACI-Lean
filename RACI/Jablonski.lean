@@ -22,7 +22,18 @@ theorem quantumYield_strictMono_of_knr_lt
     (hkr_eq : kr2 = kr1)
     (hknr : knr2 < knr1) :
     quantumYield kr2 knr2 > quantumYield kr1 knr1 := by
-  sorry
+  unfold quantumYield
+  rw [hkr_eq]
+  have hden1 : 0 < kr1 + knr1 := add_pos_of_pos_of_nonneg hkr_pos hknr1
+  have hden2 : 0 < kr1 + knr2 := add_pos_of_pos_of_nonneg hkr_pos hknr2
+  have hdiff : 0 < kr1 / (kr1 + knr2) - kr1 / (kr1 + knr1) := by
+    have hkey : kr1 / (kr1 + knr2) - kr1 / (kr1 + knr1)
+        = kr1 * (knr1 - knr2) / ((kr1 + knr2) * (kr1 + knr1)) := by
+      field_simp [hden1.ne', hden2.ne']
+      ring
+    rw [hkey]
+    exact div_pos (mul_pos hkr_pos (sub_pos.mpr hknr)) (mul_pos hden2 hden1)
+  linarith
 
 /-- M4.2：RACI 模板定理（plan §7.2；hknr 是显式前提，不是公理） -/
 theorem raci_emission_enhancement
