@@ -15,7 +15,7 @@
 - [x] 矩阵字面量 `!![ ... ]`（`Matrix.of`）语法与下标访问 `M 0 0`（plan §4.4）— 语句编译通过
 - [x] `sq_nonneg` / `sq_eq_zero_iff` / `mul_nonneg` / `sub_eq_zero`（plan §4.1）— 见记录 10
 - [x] `Real.sqrt_eq_zero_of_nonneg` / `Real.sqrt_sq_eq_abs`（plan §4.2/§4.4）— 见记录 10（前者已改名）
-- [ ] `LinearMap.rank_range_add_rank_ker` / `LinearMap.rank_eq_of_surjective`（plan §4.3）— 证明层，Sprint 5 查
+- [x] `LinearMap.rank_range_add_rank_ker` / `LinearMap.rank_eq_of_surjective`（plan §4.3）— 见记录 12（用 finrank 版）
 - [x] `finrank ℝ (ℝ × ℝ) = 2` 相关（plan §4.3）— `finrank` 需 `open Module`（本名 `Module.finrank`）
 - [x] 正交补维数（plan §4.3）— `ᗮ` = `Submodule.orthogonal`，需 `[InnerProductSpace ℝ E]`（见记录 1）
 - [x] `intermediate_value_Icc` / `intermediate_value_uIcc`（plan §5.2）— 见记录 11
@@ -97,3 +97,27 @@
       四个分量 = `continuous_id` / `continuous_const` / `continuous_const` / `continuous_neg`）；
     - 单点集成员 `Set.mem_singleton_iff : a ∈ {b} ↔ a = b`（`torsionH_conicalSet` 反向用 `simpa using hθ` 处理）；
     - `Matrix.IsSymm A : Prop`（=`Aᵀ = A`），`simp [Matrix.transpose]` 逐分量可证；`!![..]` 字面量分量可被 `simp` 求值。
+
+## 2026-08-19 — M1.3/M1.4 证明层 API（Sprint 5） — lead — 结论见下
+
+12. **M1.3（rank-nullity + 正交补维数）**（mathlib v4.17.0）：
+    - `LinearMap.finrank_range_add_finrank_ker (f : V →ₗ[K] V₂) [FiniteDimensional K V] :
+      finrank K (range f) + finrank K (ker f) = finrank K V` ✓（rank 版 `LinearMap.rank_range_add_rank_ker` 也在）；
+    - `LinearMap.range_eq_top : LinearMap.range f = ⊤ ↔ Function.Surjective f` ✓；
+    - `Submodule.finrank_add_finrank_orthogonal (K : Submodule 𝕜 E) [FiniteDimensional 𝕜 E] :
+      finrank 𝕜 K + finrank 𝕜 Kᗮ = finrank 𝕜 E` ✓（这正是 plan 要找的正交补维数引理）；
+    - `finrank_top (R M) : finrank R (⊤ : Submodule R M) = finrank R M`（根命名空间，需显式给 R M）✓；
+    - `Module.finrank_prod : finrank R (M × M') = finrank R M + finrank R M'` ✓、
+      `Module.finrank_self (R) : finrank R R = 1` ✓（R 为显式参数；`rw` 一次即替换全部出现）；
+    - `Submodule.finrank_top`、`Module.finrank_eq_of_rank_eq` 等名以 #check 为准（前者不存在）。
+    - 组合用 `omega`（finrank 是 ℕ，`nlinarith` 亦可）。
+13. **M1.4（sqrt/abs）**：`Real.sqrt_mul {x} (hx : 0 ≤ x) (y) : √(x*y) = √x * √y`（y 显式、无需 y 非负前提）、
+    `Real.sqrt_sq_eq_abs (x) : √(x^2) = |x|` ✓、`Real.sqrt_sq (h : 0 ≤ x) : √(x^2) = x` ✓、
+    `Real.sqrt_pos : 0 < √x ↔ 0 < x` ✓、`abs_mul` / `abs_pos` ✓。
+    注意：`ring_nf` 会把 `√` 内部的 `4*t^2*(gv^2+hv^2)` 展开成和式，导致 `sqrt_mul` 的 rw 失配；
+    正确做法是把 sqrt 恒等式拆成独立 `have`（在乘积形式下做 rw 链），再 `rw [hdiscr, hsq]` 回代。
+14. **M1.3 实例的菱形**：ℝ×ℝ 上 `[NormedSpace]`（Prod 实例）与 `[InnerProductSpace]` 的派生
+    `NormedSpace` 不是同一个实例，`(LinearMap.ker Fex)ᗮ` 语句直接 elaboration 失败
+    （"failed to synthesize SemilinearMapClass"）。解法：显式实例的定义域改用
+    `EuclideanSpace ℝ (Fin 2)`（其范数结构由 `InnerProductSpace` 唯一派生，无竞争实例），
+    `Fex v = (2·v 0, v 1)`；`cont` 字段用 `fun_prop`（`continuity` 在此 Pi 型上触发 aesop 重建 bug）。

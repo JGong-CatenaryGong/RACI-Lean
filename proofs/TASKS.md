@@ -21,11 +21,11 @@
 - [x] discr_nonneg — RACI/TwoState.lean — prover_m1 — done — plan §4.2；commit 009c782
 - [x] degenerate_iff_discr_zero — RACI/TwoState.lean — prover_m1 — done — plan §4.2；commit 07fc99d
 - [x] ci_iff_degenerate — RACI/TwoState.lean — prover_m1 — done — plan §4.2；commit 18867be
-- [ ] finrank_branching_eq_two — RACI/Branching.lean — prover_m1 — todo — plan §4.3（线性层余维 2）
-- [ ] finrank_branching_eq_two 的二维显式实例 — RACI/Branching.lean — prover_m1 — todo — plan §4.3 验收
-- [ ] linearized_discr — RACI/Branching.lean — prover_m1 — todo — plan §4.4（ring_nf）
-- [ ] linearized_gap — RACI/Branching.lean — prover_m1 — todo — plan §4.4（sqrt/abs 处理）
-- [ ] linearized_gap_pos — RACI/Branching.lean — prover_m1 — todo — plan §4.4 推论
+- [x] finrank_branching_eq_two — RACI/Branching.lean — prover_m1 — done — plan §4.3（线性层余维 2）；commit 539429e
+- [x] finrank_branching_eq_two 的二维显式实例 — RACI/Branching.lean — prover_m1 — done — plan §4.3 验收；commit 1e97129
+- [x] linearized_discr — RACI/Branching.lean — prover_m1 — done — plan §4.4（ring_nf）；commit 04ded2b
+- [x] linearized_gap — RACI/Branching.lean — prover_m1 — done — plan §4.4（sqrt/abs 处理）；commit 142168a
+- [x] linearized_gap_pos — RACI/Branching.lean — prover_m1 — done — plan §4.4 推论；commit 2524f2c
 
 ## M2 — 几何约束阻断 CI 路径（Accessibility.lean, Torsion.lean；属主 prover_m2）
 
@@ -83,3 +83,8 @@ M4.1 quantumYield_strictMono_of_knr_lt ─► M4.2 raci_emission_enhancement ─
 - 2026-08-19 / RACI/Torsion.lean / RACI.torsionH_conicalSet / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / baa1692 — 同上
 - 2026-08-19 / RACI/Jablonski.lean / RACI.quantumYield_strictMono_of_knr_lt / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 088be40 — 同上
 - 2026-08-19 / RACI/Jablonski.lean / RACI.raci_emission_enhancement / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 8c1a902 — 同上
+- 2026-08-19 / RACI/Branching.lean / linearized_discr / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 04ded2b — 同上
+- 2026-08-19 / RACI/Branching.lean / linearized_gap / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 142168a — 同上
+- 2026-08-19 / RACI/Branching.lean / linearized_gap_pos / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 2524f2c — 同上
+- 2026-08-19 / RACI/Branching.lean / finrank_branching_eq_two / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 539429e — 同上
+- 2026-08-19 / RACI/Branching.lean / finrank_branching_eq_two_explicit（+Fex_surjective）/ lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 1e97129 — 同上
