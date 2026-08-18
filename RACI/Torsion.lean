@@ -71,7 +71,12 @@ theorem torsionH_symm : ∀ θ, Matrix.IsSymm (torsionH θ) := by
 
 /-- M2.3：torsionH 的连续性（分量是恒等与负恒等；plan §5.4） -/
 theorem torsionH_cont : Continuous torsionH := by
-  sorry
+  refine continuous_matrix (fun i j => ?_)
+  fin_cases i <;> fin_cases j
+  · simpa [torsionH] using (continuous_id : Continuous fun a : ℝ => a)
+  · simpa [torsionH] using (continuous_const : Continuous fun a : ℝ => (0 : ℝ))
+  · simpa [torsionH] using (continuous_const : Continuous fun a : ℝ => (0 : ℝ))
+  · simpa [torsionH] using (continuous_neg : Continuous fun a : ℝ => -a)
 
 /-- M2.3：torsionH 的 CI 集恰为 {0}（plan §5.4） -/
 theorem torsionH_conicalSet :
