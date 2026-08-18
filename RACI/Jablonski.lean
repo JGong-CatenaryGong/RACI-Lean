@@ -43,6 +43,6 @@ theorem raci_emission_enhancement
     (hkr_pos : 0 < kr_free)
     (hknr_free : 0 ≤ knr_free) (hknr_agg : 0 ≤ knr_agg) :
     quantumYield kr_agg knr_agg > quantumYield kr_free knr_free := by
-  sorry
+  exact quantumYield_strictMono_of_knr_lt hkr_pos hknr_free hknr_agg hkr hknr
 
 end RACI
