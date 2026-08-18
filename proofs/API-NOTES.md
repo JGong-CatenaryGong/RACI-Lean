@@ -18,7 +18,7 @@
 - [ ] `LinearMap.rank_range_add_rank_ker` / `LinearMap.rank_eq_of_surjective`（plan §4.3）— 证明层，Sprint 5 查
 - [x] `finrank ℝ (ℝ × ℝ) = 2` 相关（plan §4.3）— `finrank` 需 `open Module`（本名 `Module.finrank`）
 - [x] 正交补维数（plan §4.3）— `ᗮ` = `Submodule.orthogonal`，需 `[InnerProductSpace ℝ E]`（见记录 1）
-- [ ] `intermediate_value_Icc` / `intermediate_value_uIcc`（plan §5.2）— 证明层，Sprint 3 查
+- [x] `intermediate_value_Icc` / `intermediate_value_uIcc`（plan §5.2）— 见记录 11
 - [x] `exp_strictMono`（旧名 `strictMono_exp`）（plan §6.1）— **已漂移**：现名 `Real.exp_strictMono : StrictMono Real.exp`（见记录 8）
 - [x] `sq_lt_sq` / `sq_lt_sq₀`（plan §6.2）— `sq_lt_sq : a ^ 2 < b ^ 2 ↔ |a| < |b|` 仍在；`sq_lt_sq₀` 不存在
 - [x] `one_div_lt_one_div_of_lt` / `inv_lt_inv_of_lt`（plan §6.4）— 两个都在（签名见记录 8）
@@ -84,3 +84,16 @@
     - "两个非负实数之和为零 ⇒ 各自为零" 无专用引理（`eq_zero_of_nonneg_of_nonneg_of_add_eq_zero` 不存在），
       用 `nlinarith` 完成（`sq_nonneg` + `mul_nonneg` 事实入上下文后，对 `A + B = 0` 推出 `A = 0` / `B = 0`）；
     - `Real.sqrt_sq_eq_abs` 留待 Sprint 5（M1.4）用到时再查。
+
+## 2026-08-19 — M2 证明层 API（Sprint 3） — lead — 结论见下
+
+11. **IVT 与矩阵连续性**（mathlib v4.17.0）：
+    - `intermediate_value_uIcc (hf : ContinuousOn f (Set.uIcc a b)) : Set.uIcc (f a) (f b) ⊆ f '' Set.uIcc a b`
+      ✓（无端点序前提，`exists_cross_forbidden` 用它；配 `Set.mem_uIcc : a ∈ Set.uIcc b c ↔ b ≤ a ∧ a ≤ c ∨ c ≤ a ∧ a ≤ b`）；
+    - `intermediate_value_Icc (hab : a ≤ b) (hf : ContinuousOn f (Set.Icc a b)) : Set.Icc (f a) (f b) ⊆ f '' Set.Icc a b` ✓；
+    - `Continuous.continuousOn : Continuous f → ContinuousOn f s` ✓；
+    - 矩阵值函数连续性用 `continuous_matrix (h : ∀ i j, Continuous (fun a => f a i j)) : Continuous f` ✓
+      （`continuity`/`fun_prop` 对 `!![..]` 字面量会卡在 `Fin.induction.go`，需逐分量；
+      四个分量 = `continuous_id` / `continuous_const` / `continuous_const` / `continuous_neg`）；
+    - 单点集成员 `Set.mem_singleton_iff : a ∈ {b} ↔ a = b`（`torsionH_conicalSet` 反向用 `simpa using hθ` 处理）；
+    - `Matrix.IsSymm A : Prop`（=`Aᵀ = A`），`simp [Matrix.transpose]` 逐分量可证；`!![..]` 字面量分量可被 `simp` 求值。

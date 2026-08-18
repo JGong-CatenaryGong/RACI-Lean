@@ -29,11 +29,11 @@
 
 ## M2 — 几何约束阻断 CI 路径（Accessibility.lean, Torsion.lean；属主 prover_m2）
 
-- [ ] AdmissiblePath / BlockedBelow 定义校准 — RACI/Accessibility.lean — prover_m2 — todo — plan §2.3
-- [ ] exists_cross_forbidden — RACI/Torsion.lean — prover_m2 — todo — plan §5.2（IVT）
-- [ ] torsion_blocks_ci — RACI/Torsion.lean — prover_m2 — todo — plan §5.3
-- [ ] torsionH_symm / torsionH_cont — RACI/Torsion.lean — prover_m2 — todo — plan §5.4
-- [ ] torsionH_conicalSet — RACI/Torsion.lean — prover_m2 — todo — plan §5.4
+- [x] AdmissiblePath / BlockedBelow 定义校准 — RACI/Accessibility.lean — prover_m2 — done — plan §2.3（Sprint 0 补 `variable` 声明；BlockedBelow 以 `Nonempty` 表述，commit 7fb26f1）
+- [x] exists_cross_forbidden — RACI/Torsion.lean — prover_m2 — done — plan §5.2（IVT）；commit e8a0676
+- [x] torsion_blocks_ci — RACI/Torsion.lean — prover_m2 — done — plan §5.3；commit b0a01b7
+- [x] torsionH_symm / torsionH_cont — RACI/Torsion.lean — prover_m2 — done — plan §5.4；commit ac84f98 / 2a0bda6
+- [x] torsionH_conicalSet — RACI/Torsion.lean — prover_m2 — done — plan §5.4；commit baa1692
 
 ## M3 — 速率单调性（Rates/LandauZener.lean, Rates/Barrier.lean；属主 prover_m3）
 
@@ -76,3 +76,8 @@ M4.1 quantumYield_strictMono_of_knr_lt ─► M4.2 raci_emission_enhancement ─
 - 2026-08-19 / RACI/TwoState.lean / TwoState.discr_nonneg / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 009c782 — 同上
 - 2026-08-19 / RACI/TwoState.lean / TwoState.degenerate_iff_discr_zero / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 07fc99d — 同上
 - 2026-08-19 / RACI/TwoState.lean / TwoState.ci_iff_degenerate / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 18867be — 同上
+- 2026-08-19 / RACI/Torsion.lean / RACI.exists_cross_forbidden / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / e8a0676 — 同上
+- 2026-08-19 / RACI/Torsion.lean / RACI.torsion_blocks_ci / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / b0a01b7 — 同上
+- 2026-08-19 / RACI/Torsion.lean / RACI.torsionH_symm / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / ac84f98 — 同上
+- 2026-08-19 / RACI/Torsion.lean / RACI.torsionH_cont / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 2a0bda6 — 同上
+- 2026-08-19 / RACI/Torsion.lean / RACI.torsionH_conicalSet / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / baa1692 — 同上
