@@ -51,7 +51,13 @@ theorem torsion_blocks_ci
     (hFC : FC ⊆ {θ | θ0 ≤ θ})
     (hCI : TwoState.conicalSet M ⊆ {θ | θ = 0}) :
     ∀ ε, BlockedBelow M (Allowed δ) FC ε := by
-  sorry
+  intro ε
+  rintro ⟨A, _⟩
+  have hstart : θ0 ≤ A.path 0 := hFC A.starts_fc
+  have hend : A.path 1 = 0 := hCI A.ends_ci
+  rcases exists_cross_forbidden hδ hθ A.cont hstart hend with ⟨t, ht⟩
+  have hstay : δ ≤ |A.path t| := A.stays_allowed t
+  linarith
 
 /-- M2.3：对角 torsion Hamiltonian：H(θ) = diag(θ, -θ)，CI 在 θ=0，能隙 2|θ|（plan §5.4） -/
 def torsionH (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
