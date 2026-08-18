@@ -23,7 +23,16 @@ noncomputable def accessGap (allowed : Set ℝ) : ℝ :=
 
 /-- M4.3 L1：自由相允许 θ=0，最小能隙为 0（plan §7.3） -/
 theorem accessGap_univ : accessGap Set.univ = 0 := by
-  sorry
+  unfold accessGap
+  have hsInf : sInf ((fun θ : ℝ => |θ|) '' Set.univ) = 0 := by
+    have h0in : (0 : ℝ) ∈ (fun θ : ℝ => |θ|) '' Set.univ := by
+      refine ⟨0, by simp⟩
+    have hnonneg : ∀ b ∈ (fun θ : ℝ => |θ|) '' Set.univ, (0 : ℝ) ≤ b := by
+      rintro b ⟨θ, hθ, rfl⟩
+      exact abs_nonneg θ
+    have hbdd : BddBelow ((fun θ : ℝ => |θ|) '' Set.univ) := ⟨0, hnonneg⟩
+    exact le_antisymm (csInf_le hbdd h0in) (le_csInf ⟨0, h0in⟩ hnonneg)
+  rw [hsInf, mul_zero]
 
 /-- M4.3 L2：聚集相只允许 |θ| ≥ δ，最小能隙为 2δ（plan §7.3） -/
 theorem accessGap_allowed (hδ : 0 < δ) : accessGap (Allowed δ) = 2 * δ := by
