@@ -90,6 +90,7 @@ theorem degenerate_iff_discr_zero (M : TwoState X) (x : X) :
 /-- M1.2：CI ⇔ 本征值简并（plan §4.2） -/
 theorem ci_iff_degenerate (M : TwoState X) (x : X) :
     x ∈ conicalSet M ↔ (eigenRoots M x).1 = (eigenRoots M x).2 := by
-  sorry
+  rw [degenerate_iff_discr_zero, discr_eq_zero_iff_ci]
+  rfl
 
 end TwoState
