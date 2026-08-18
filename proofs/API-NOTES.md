@@ -136,3 +136,28 @@
     改为 `unfold barrierRate; exact mul_nonneg hA.le (le_of_lt (Real.exp_pos _))`；
     注意 `raci_emission_enhancement` 的前提顺序：第 4 个目标是 `knr_free`（= accessGap Set.univ），
     第 5 个才是 `knr_agg`（= accessGap (Allowed δ)），别写反。
+
+## 2026-08-19 — M1\* / M6（plan §11 预览里程碑） — lead — 结论见下
+
+17. **M1\*（隐函数定理）**（mathlib v4.17.0）：
+    - `LocalHomeomorph` 已改名 **`PartialHomeomorph`**（`HasStrictFDerivAt.toPartialHomeomorph`
+      `(f) {f' : E ≃L[𝕜] F} {a} [CompleteSpace E] (hf) : PartialHomeomorph E F`）；
+    - 隐函数定理成套装置 **`ImplicitFunctionData`**（`Mathlib/Analysis/Calculus/Implicit.lean`）：
+      字段 leftFun/leftDeriv/rightFun/rightDeriv/pt/left_has_deriv/right_has_deriv/left_range/
+      right_range/isCompl_ker；配套 `toPartialHomeomorph`、`pt_mem_toPartialHomeomorph_source`、
+      `toPartialHomeomorph_apply`（rfl）——M1\* 直接用它对 `(degeneracyMap, P)` 做局部 rectification；
+    - 满射 CLM 右逆：`ContinuousLinearMap.exists_right_inverse_of_surjective`（需 `[FiniteDimensional 𝕜 F]`）；
+    - `Submodule.disjoint_def : Disjoint p p' ↔ ∀ x ∈ p, x ∈ p' → x = 0`；`IsCompl`/`IsCompl.mk`；
+      注意 `Codisjoint p q` 的目标是 sup 泛性质 `∀ y, p ≤ y → q ≤ y → ⊤ ≤ y`（不是逐元素）；
+    - **`NormedAddCommGroup (Matrix (Fin 2) (Fin 2) ℝ)` 不存在**（矩阵无规范范数实例）——
+      因此 `ContDiffAt ℝ 1 M.H x` 无法陈述；M1\* 的 C¹ 前提改为三个独立矩阵元元组
+      `ContDiffAt ℝ 1 (fun y => (M.H y 0 0, M.H y 0 1, M.H y 1 1)) x`；
+    - `ContDiffAt.hasStrictFDerivAt (hf) (hn : 1 ≤ n)`（n 类型为 `WithTop ℕ∞`）；
+    - `HasFDerivAt.unique` 用于 fderiv 唯一性；`ContinuousLinearMap.hasStrictFDerivAt`。
+18. **M6（Longuet-Higgins）**：
+    - 三角恒等式：`Real.sin_sub`/`Real.cos_sub`/`Real.sin_sq_add_cos_sq`（**是 @[simp]，因此
+      `simpa [loopH] using hgap` 直接闭合 `2*|1|*√(cos²+sin²) = 2`**）、`Real.sin_add_pi`/
+      `Real.cos_add_pi`、`Real.sqrt_one`、`abs_one`、`neg_sq`；
+    - 向量记号：`Fin n → α` 用单括号 `![a, b]`（双括号 `!![]` 是矩阵字面量，用于向量会卡成
+      `Matrix.vecHead/vecTail` 元变量）；`Matrix.mulVec` + `Fin.sum_univ_two`（simp）逐行展开；
+    - 含 `Real.sin/cos` 或除法的 def 需标 `noncomputable`（IR 检查）。

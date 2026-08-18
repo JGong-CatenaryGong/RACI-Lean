@@ -52,6 +52,19 @@
 - [x] torsion_knr_lt — RACI/Main.lean — prover_m4 — done — plan §7.4；commit a2c7960
 - [x] torsion_raci_emission_enhancement — RACI/Main.lean — prover_m4 — done — plan §7.5；`#print axioms` 干净；commit dd1f954
 
+## M1* — 全局 CI seam 余维 2 子流形（Seam.lean；属主 prover_m1；plan §11 预览）
+
+- [x] degeneracyMap 定义 + C¹ 链接（degeneracyMap_hasStrictFDerivAt_of_contDiffAt）— RACI/Seam.lean — done — commit bd8fc22
+- [x] conicalSet_locally_slice（隐函数定理局部 rectification）— RACI/Seam.lean — done — commit bd8fc22
+- [x] conicalSet_local_codim_two（结合 M1.3 余维 2）— RACI/Seam.lean — done — commit bd8fc22
+
+## M6 — Longuet-Higgins 符号定理（GeometricPhase.lean；属主 prover_m1；plan §11 预览）
+
+- [x] loopLowerVec_eigen（回路 Hamiltonian 的 −1 本征矢）— RACI/GeometricPhase.lean — done — commit e916d40
+- [x] loopLowerVec_sq_sum（单位矢量）— RACI/GeometricPhase.lean — done — commit e916d40
+- [x] loop_monodromy（绕 CI 一圈反号）— RACI/GeometricPhase.lean — done — commit e916d40
+- [x] loop_gap（回路能隙恒为 2）— RACI/GeometricPhase.lean — done — commit e916d40
+
 ## 依赖图（并行边界，plan.md §8）
 
 ```text
@@ -93,3 +106,5 @@ M4.1 quantumYield_strictMono_of_knr_lt ─► M4.2 raci_emission_enhancement ─
 - 2026-08-19 / RACI/Main.lean / RACI.accessGap_lt / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / abf0b58 — 同上
 - 2026-08-19 / RACI/Main.lean / RACI.torsion_knr_lt / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / a2c7960 — 同上
 - 2026-08-19 / RACI/Main.lean / RACI.torsion_raci_emission_enhancement / **check.sh --strict PASS（全项目无占位证明、无自定义 axiom）**；axioms=[propext, Classical.choice, Quot.sound] / dd1f954 — 同上（**M1–M4 全部完成**）
+- 2026-08-19 / RACI/Seam.lean / RACI.conicalSet_locally_slice、conicalSet_local_codim_two、degeneracyMap_hasStrictFDerivAt_of_contDiffAt / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / bd8fc22 — 同上（**M1\* 完成**）
+- 2026-08-19 / RACI/GeometricPhase.lean / RACI.loopLowerVec_eigen、loopLowerVec_sq_sum、loop_monodromy、loop_gap / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / e916d40 — 同上（**M6 完成**）

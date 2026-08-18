@@ -12,7 +12,7 @@
 
 name = "ChemLean"
 version = "0.1.0"
-defaultTargets = ["RACI.Main", "RACI.Branching", "RACI.Rates.LandauZener"]
+defaultTargets = ["RACI.Main", "RACI.Branching", "RACI.Rates.LandauZener", "RACI.Seam", "RACI.GeometricPhase"]
 
 [[require]]
 name = "mathlib"
