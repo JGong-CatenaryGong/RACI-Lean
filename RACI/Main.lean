@@ -36,7 +36,18 @@ theorem accessGap_univ : accessGap Set.univ = 0 := by
 
 /-- M4.3 L2：聚集相只允许 |θ| ≥ δ，最小能隙为 2δ（plan §7.3） -/
 theorem accessGap_allowed (hδ : 0 < δ) : accessGap (Allowed δ) = 2 * δ := by
-  sorry
+  unfold accessGap
+  have hsInf : sInf ((fun θ : ℝ => |θ|) '' Allowed δ) = δ := by
+    have hδin : δ ∈ (fun θ : ℝ => |θ|) '' Allowed δ := by
+      refine ⟨δ, ?_, ?_⟩
+      · exact le_abs_self δ
+      · exact abs_of_pos hδ
+    have hge : ∀ b ∈ (fun θ : ℝ => |θ|) '' Allowed δ, δ ≤ b := by
+      rintro b ⟨θ, hθ, rfl⟩
+      exact hθ
+    have hbdd : BddBelow ((fun θ : ℝ => |θ|) '' Allowed δ) := ⟨δ, hge⟩
+    exact le_antisymm (csInf_le hbdd hδin) (le_csInf ⟨δ, hδin⟩ hge)
+  rw [hsInf]
 
 /-- M4.3 L3：几何约束使可达性参数变大（plan §7.3） -/
 theorem accessGap_lt (hδ : 0 < δ) :
