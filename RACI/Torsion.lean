@@ -24,7 +24,25 @@ theorem exists_cross_forbidden
     {γ : ℝ → ℝ} (hγ : Continuous γ)
     (h0 : θ0 ≤ γ 0) (h1 : γ 1 = 0) :
     ∃ t : ℝ, |γ t| < δ := by
-  sorry
+  let c : ℝ := δ / 2
+  have hc_pos : 0 < c := by
+    unfold c
+    exact div_pos hδ (by norm_num)
+  have hc_lt : c < δ := by
+    unfold c
+    linarith
+  have hγ0 : c ≤ γ 0 := le_trans hc_lt.le (le_trans hθ.le h0)
+  have hc_mem : c ∈ Set.uIcc (γ 0) (γ 1) := by
+    rw [Set.mem_uIcc]
+    right
+    constructor
+    · rw [h1]
+      exact le_of_lt hc_pos
+    · exact hγ0
+  rcases (intermediate_value_uIcc hγ.continuousOn) hc_mem with ⟨t, ht, ht_eq⟩
+  refine ⟨t, ?_⟩
+  rw [ht_eq, abs_of_pos hc_pos]
+  exact hc_lt
 
 /-- M2.2：torsion 约束阻断所有 FC→CI 路径（对所有 ε 成立；plan §5.3） -/
 theorem torsion_blocks_ci
