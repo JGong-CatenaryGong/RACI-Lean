@@ -42,6 +42,17 @@ noncomputable def lorentzian (σ x : ℝ) : ℝ :=
 theorem lorentzian_antitone_on_norm
     (hσ : 0 < σ) {x y : ℝ} (hx : 0 ≤ x) (hxy : x < y) :
     lorentzian σ y < lorentzian σ x := by
-  sorry
+  have h1 : x / σ < y / σ := div_lt_div_of_pos_right hxy hσ
+  have hx' : 0 ≤ x / σ := div_nonneg hx hσ.le
+  have h2 : (x / σ) ^ 2 < (y / σ) ^ 2 := by
+    rw [sq_lt_sq]
+    simpa [abs_of_nonneg hx', abs_of_pos (lt_of_le_of_lt hx' h1)] using h1
+  have h3 : 1 + (x / σ) ^ 2 < 1 + (y / σ) ^ 2 := by linarith
+  have h4 : 0 < 1 + (x / σ) ^ 2 := by
+    have : 0 ≤ (x / σ) ^ 2 := sq_nonneg (x / σ)
+    linarith
+  have h5 : 1 / (1 + (y / σ) ^ 2) < 1 / (1 + (x / σ) ^ 2) :=
+    one_div_lt_one_div_of_lt h4 h3
+  simpa [lorentzian] using h5
 
 end RACI
