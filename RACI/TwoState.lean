@@ -67,7 +67,9 @@ theorem discr_eq_zero_iff_ci (M : TwoState X) (x : X) :
 
 /-- M1.2：判别式非负（plan §4.2） -/
 theorem discr_nonneg (M : TwoState X) (x : X) : 0 ≤ discr M x := by
-  sorry
+  unfold discr
+  exact add_nonneg (sq_nonneg (a M x - d M x))
+    (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) (sq_nonneg (b M x)))
 
 /-- M1.2：本征值简并 ⇔ 判别式为零（plan §4.2） -/
 theorem degenerate_iff_discr_zero (M : TwoState X) (x : X) :
