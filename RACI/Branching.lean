@@ -45,7 +45,8 @@ theorem linearized_discr (gv hv t : ℝ) :
     (linearized gv hv t 0 0 - linearized gv hv t 1 1) ^ 2
       + 4 * (linearized gv hv t 0 1) ^ 2
       = 4 * t ^ 2 * (gv ^ 2 + hv ^ 2) := by
-  sorry
+  simp [linearized]
+  ring
 
 /-- M1.4：沿 branching 方向的能级劈裂（plan §4.4；sqrt (t^2) = |t|） -/
 theorem linearized_gap (gv hv t : ℝ) :
