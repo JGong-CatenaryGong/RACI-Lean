@@ -30,7 +30,10 @@ theorem lz_probability_antitone_in_gap
     (hΔ0 : 0 ≤ Δ1) (hΔ : Δ1 < Δ2) :
     lzProbability (c0 / (v * F)) (Δ2 ^ 2) <
       lzProbability (c0 / (v * F)) (Δ1 ^ 2) := by
-  sorry
+  have hsq : Δ1 ^ 2 < Δ2 ^ 2 := by
+    rw [sq_lt_sq]
+    simpa [abs_of_nonneg hΔ0, abs_of_pos (lt_of_le_of_lt hΔ0 hΔ)] using hΔ
+  exact lz_antitone (div_pos hc0 (mul_pos hv hF)) hsq
 
 /-- M3.4（可选）：FGR 洛伦兹线型关于能隙的反单调（plan §6.4） -/
 noncomputable def lorentzian (σ x : ℝ) : ℝ :=
