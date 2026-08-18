@@ -4,9 +4,9 @@ import Mathlib
 # RACI M1 — TwoState：2×2 实对称 Hamiltonian 的 CI 代数
 
 来源：plan.md §2.2、§4.1、§4.2。
-状态：**SKELETON** —— 语句从 plan.md 转写，未经当前 mathlib 校准（Sprint 0 任务）。
+状态：**DONE** —— M1.1/M1.2 四条定理已证明（Sprint 2），无占位证明、无自定义 axiom。
 属主：prover_m1（独占文件）。
-纪律：本文件交付的定理不得含 `sorry` / 自定义 `axiom`；把 `by sorry` 替换为真实证明；
+纪律：本文件交付的定理不得含占位证明 / 自定义 `axiom`；
 API 名漂移不猜测，交给 api_researcher 校准（记录于 proofs/API-NOTES.md）。
 -/
 
