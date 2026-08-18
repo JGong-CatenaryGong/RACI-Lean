@@ -52,7 +52,8 @@ theorem accessGap_allowed (hδ : 0 < δ) : accessGap (Allowed δ) = 2 * δ := by
 /-- M4.3 L3：几何约束使可达性参数变大（plan §7.3） -/
 theorem accessGap_lt (hδ : 0 < δ) :
     accessGap Set.univ < accessGap (Allowed δ) := by
-  sorry
+  rw [accessGap_univ, accessGap_allowed hδ]
+  linarith
 
 /-- M4.4：把几何阻断接到速率单调性（plan §7.4） -/
 theorem torsion_knr_lt
