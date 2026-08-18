@@ -49,6 +49,31 @@ theorem finrank_branching_eq_two
     _ = finrank ℝ (ℝ × ℝ) := hfin1
     _ = 2 := hfin2
 
+/-- M1.3 显式二维实例：线性化模型（t=1）的简并映射 `v ↦ (2·v 0, v 1)`。
+    定义域用 `EuclideanSpace ℝ (Fin 2)`（≃ ℝ²），其范数结构由 `InnerProductSpace` 唯一派生，
+    避免 ℝ×ℝ 的 `NormedSpace`/`InnerProductSpace` 实例菱形（plan §4.3 验收） -/
+noncomputable def Fex : (EuclideanSpace ℝ (Fin 2)) →L[ℝ] (ℝ × ℝ) where
+  toFun := fun v => (2 * v 0, v 1)
+  map_add' := by
+    intro v w
+    ext <;> simp [mul_add, Pi.add_apply]
+  map_smul' := by
+    intro c v
+    ext <;> simp [mul_assoc, mul_left_comm, mul_comm, Pi.smul_apply]
+  cont := by fun_prop
+
+/-- M1.3：Fex 满射（plan §4.3 验收的 hreg） -/
+theorem Fex_surjective : Function.Surjective Fex := by
+  intro q
+  refine ⟨![q.1 / 2, q.2], ?_⟩
+  ext <;> simp [Fex]
+  field_simp
+
+/-- M1.3 显式实例：branching space 余维 2 在二维 Euclidean 空间上成立（plan §4.3 验收） -/
+theorem finrank_branching_eq_two_explicit :
+    finrank ℝ (LinearMap.ker Fex)ᗮ = 2 := by
+  exact finrank_branching_eq_two Fex Fex_surjective
+
 /-- 线性化两态矩阵：g 方向对角差，h 方向耦合（plan §4.4） -/
 def linearized (gv hv t : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![t * gv, t * hv; t * hv, -(t * gv)]
