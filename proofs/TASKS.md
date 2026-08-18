@@ -17,10 +17,10 @@
 
 ## M1 — 锥形交叉代数内核（TwoState.lean, Branching.lean；属主 prover_m1）
 
-- [ ] discr_eq_zero_iff_ci — RACI/TwoState.lean — prover_m1 — todo — plan §4.1
-- [ ] discr_nonneg — RACI/TwoState.lean — prover_m1 — todo — plan §4.2
-- [ ] degenerate_iff_discr_zero — RACI/TwoState.lean — prover_m1 — todo — plan §4.2
-- [ ] ci_iff_degenerate — RACI/TwoState.lean — prover_m1 — todo — plan §4.2
+- [x] discr_eq_zero_iff_ci — RACI/TwoState.lean — prover_m1 — done — plan §4.1；commit 1aeb50c
+- [x] discr_nonneg — RACI/TwoState.lean — prover_m1 — done — plan §4.2；commit 009c782
+- [x] degenerate_iff_discr_zero — RACI/TwoState.lean — prover_m1 — done — plan §4.2；commit 07fc99d
+- [x] ci_iff_degenerate — RACI/TwoState.lean — prover_m1 — done — plan §4.2；commit 18867be
 - [ ] finrank_branching_eq_two — RACI/Branching.lean — prover_m1 — todo — plan §4.3（线性层余维 2）
 - [ ] finrank_branching_eq_two 的二维显式实例 — RACI/Branching.lean — prover_m1 — todo — plan §4.3 验收
 - [ ] linearized_discr — RACI/Branching.lean — prover_m1 — todo — plan §4.4（ring_nf）
@@ -72,3 +72,7 @@ M4.1 quantumYield_strictMono_of_knr_lt ─► M4.2 raci_emission_enhancement ─
 - 2026-08-19 / RACI/Rates/Barrier.lean / RACI.barrierRate_antitone / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / e559dc6 — 同上
 - 2026-08-19 / RACI/Rates/LandauZener.lean / RACI.lz_probability_antitone_in_gap / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / fe1afdc — 同上
 - 2026-08-19 / RACI/Rates/LandauZener.lean / RACI.lorentzian_antitone_on_norm / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 1450e7e — 同上
+- 2026-08-19 / RACI/TwoState.lean / TwoState.discr_eq_zero_iff_ci / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 1aeb50c — 同上
+- 2026-08-19 / RACI/TwoState.lean / TwoState.discr_nonneg / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 009c782 — 同上
+- 2026-08-19 / RACI/TwoState.lean / TwoState.degenerate_iff_discr_zero / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 07fc99d — 同上
+- 2026-08-19 / RACI/TwoState.lean / TwoState.ci_iff_degenerate / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 18867be — 同上

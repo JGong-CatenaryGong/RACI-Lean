@@ -13,8 +13,8 @@
 
 - [x] `Matrix.IsSymm` — TwoState.h_symm 字段类型（plan §2.2）— 语句编译通过，名字未变
 - [x] 矩阵字面量 `!![ ... ]`（`Matrix.of`）语法与下标访问 `M 0 0`（plan §4.4）— 语句编译通过
-- [ ] `sq_nonneg` / `sq_eq_zero_iff` / `mul_nonneg` / `sub_eq_zero`（plan §4.1）— 证明层，Sprint 2 查
-- [ ] `Real.sqrt_eq_zero_of_nonneg` / `Real.sqrt_sq_eq_abs`（plan §4.2/§4.4）— 证明层，Sprint 2/5 查
+- [x] `sq_nonneg` / `sq_eq_zero_iff` / `mul_nonneg` / `sub_eq_zero`（plan §4.1）— 见记录 10
+- [x] `Real.sqrt_eq_zero_of_nonneg` / `Real.sqrt_sq_eq_abs`（plan §4.2/§4.4）— 见记录 10（前者已改名）
 - [ ] `LinearMap.rank_range_add_rank_ker` / `LinearMap.rank_eq_of_surjective`（plan §4.3）— 证明层，Sprint 5 查
 - [x] `finrank ℝ (ℝ × ℝ) = 2` 相关（plan §4.3）— `finrank` 需 `open Module`（本名 `Module.finrank`）
 - [x] 正交补维数（plan §4.3）— `ᗮ` = `Submodule.orthogonal`，需 `[InnerProductSpace ℝ E]`（见记录 1）
@@ -72,3 +72,15 @@
    `one_div_lt_one_div_of_lt (ha : 0 < a) (h : a < b) : 1 / b < 1 / a` ✓；
    `inv_lt_inv_of_lt (hb : 0 < b) (h : b < a) : a⁻¹ < b⁻¹` ✓；
    `Real.exp_pos` / `Real.exp_ne_zero` ✓。
+
+## 2026-08-19 — M1.1/M1.2 证明层 API（Sprint 2） — lead — 结论见下
+
+10. **M1.1/M1.2 用到的名字**（mathlib v4.17.0）：
+    - `sq_eq_zero_iff : a ^ 2 = 0 ↔ a = 0` ✓（`sq_eq_zero` 不存在）；
+    - `sq_nonneg (a : α) : 0 ≤ a ^ 2` ✓；`mul_nonneg` / `add_nonneg` / `sub_eq_zero` ✓；
+    - `mul_eq_zero : a * b = 0 ↔ a = 0 ∨ b = 0` ✓；
+    - `Real.sqrt_eq_zero_of_nonneg` **不存在**，正确名 `Real.sqrt_eq_zero {x : ℝ} (h : 0 ≤ x) : √x = 0 ↔ x = 0`
+      （注意它本身是 iff，且非负性作为显式参数）；
+    - "两个非负实数之和为零 ⇒ 各自为零" 无专用引理（`eq_zero_of_nonneg_of_nonneg_of_add_eq_zero` 不存在），
+      用 `nlinarith` 完成（`sq_nonneg` + `mul_nonneg` 事实入上下文后，对 `A + B = 0` 推出 `A = 0` / `B = 0`）；
+    - `Real.sqrt_sq_eq_abs` 留待 Sprint 5（M1.4）用到时再查。
