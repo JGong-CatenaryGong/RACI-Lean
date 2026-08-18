@@ -105,3 +105,50 @@ proofs/scripts/axioms.sh RACI.Main torsion_raci_emission_enhancement
 
 M1–M4 验收清单见 plan.md §4.5 / §5.5 / §6.5 / §7.7 与 `proofs/TASKS.md`：
 所有条目 `[x]`、`#print axioms` 干净、`check.sh --strict` 通过。
+
+## 9. 锚定模式（anchor mode）设计依据
+
+本 preset 的首轮行为基于社区对 DeepSeek V4 Pro 系统提示词 / 工具目录敏感性的受控实验：
+
+- **首轮工具 schema 决定轨迹**：在 256000 maxTokens（adapter 默认）下，minimal 工具面对
+  （persistent bash + str_replace_editor）5/5 锚定 "We need" 型轨迹；全部 standard 系
+  （pwsh+read、standard bash+read、含 `glob` 的组合）11/11 落入 "Let me" 型 standard-like
+  轨迹。影响来自**模型实际可调用的 schema surface**，不是"看到工具名文本"。
+  （[issue #11](https://github.com/xiaobright/dsh-anchored-standard/issues/11)，2026-08-15）
+- **完整任务验证**：DSH standard 91/92 → minimal 99/96（工具太少）→ **两阶段
+  anchored-standard 98/99**（首轮 minimal 面 + 首个工具调用后恢复全量 25 工具）。
+  （[xiaobright/modeltest](https://github.com/xiaobright/modeltest) V4.1b，2026-08-14）
+- **决定性实验（动态晋升）**：turn 1 两工具 "We need" → turn 2 全量目录 "Need..." 无
+  "Let me"，合法调用完整目录且不回退 → "先用训练对齐的窄工具面选择初始策略，第一次工具
+  调用后立即恢复完整能力"。
+- **注入敏感**：技能目录注入使锚定复现 0/9 → 剥离后 ~81%；锚定后继续注入指导会伤害 Pro
+  （"post-anchor guidance hurts Pro"）。
+- **persona**：首轮 persona 是唯一提示段（`complete`）+ 运行时上下文清空；语义改写
+  persona 会把轨迹拉向 standard-like。
+- **环境边界**：以上为官方端点 + DSH 的实测；`bootstrapMaxTokens` 封顶在部分 profile 包
+  上被 `adapterDefaults` 覆盖（issue #11），故本 preset 不设封顶，依赖 minimal schema
+  在 256000 下的自身锚定。
+
+raci-proof 的落地方式：
+
+| 机制 | raci-proof 配置 |
+|---|---|
+| 首轮工具面 | `bash`（persistent PTY）+ `str_replace_editor` + `skill`（Minimal 真实工具对 + 协议技能入口；`glob`/`grep` 按测量边界不进首轮，`edit`/`write` 锚定安全但由 str_replace_editor 覆盖） |
+| 首轮注入 | 剥离 `agent-instructions` 与 `skill-catalog`（仅 bootstrap 阶段） |
+| persona | `complete: true` + `includeRuntimeContext: false`，任务匹配锚定文本（lead / 角色工人双段） |
+| 提升信号 | 首个 durable `tool/call` 或 `assistant/message`（`promoteOn: either`；session 事件持久化，刷新/恢复保持） |
+| 提升后 | **全量目录立即回归**（与 anchored-standard 的 resident-set 变体不同：证明系统 lead 需要 6 个角色工具 + subagent/workflow/web/goal 立即可用；锚定在提升后保持） |
+| 子代理 | 默认直接提升（首轮即全量目录），角色工人（prover/verifier/api）工具不受限 |
+| 压缩后 | epoch 感知回退到 bootstrap 对 + 核心工作集（read/write/edit/glob/grep/todo/ask/skill），直到新提升信号 |
+| 指令文件 | 不注入 AGENTS.md 全文；提升后一次性注入"文件存在，读它们"提示（instruction-hint.mjs） |
+
+验证方法（社区口径）：导出会话 JSONL，检查 `request/header` 事件——首请求只含
+`bash/str_replace_editor/skill`，之后请求含全量目录。
+
+参考文献：
+
+- [xiaobright/modeltest](https://github.com/xiaobright/modeltest) — V4.1b 评测、消融实验文档
+  （`docs/v4.1/DEEPSEEK_V4_TRIGGER_MECHANISM_EXPERIMENTS_20260814.md`）
+- [xiaobright/dsh-anchored-standard](https://github.com/xiaobright/dsh-anchored-standard) — 两阶段 preset 原始实现与 README
+- [Jungod1121/dsh-anchored-standard](https://github.com/Jungod1121/dsh-anchored-standard) — 本地实验 fork（resident-set / compaction 扩展）
+- [issue #11：maxTokens 被 adapterDefaults 覆盖；256000 下工具 schema 是决定变量](https://github.com/xiaobright/dsh-anchored-standard/issues/11)
