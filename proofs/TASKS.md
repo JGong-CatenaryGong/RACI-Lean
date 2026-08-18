@@ -9,10 +9,11 @@
 
 ## Sprint 0 — 环境与语句校准（api_researcher + lead）
 
-- [ ] 安装 Lean 工具链（elan + `leanprover/lean4:v4.17.0`），`lake exe cache get` 拉 mathlib 缓存
-- [ ] 确认/修正 `lean-toolchain` 与 `lakefile.toml` 的 mathlib rev（以当前 release 分支为准）
-- [ ] 全部骨架语句 `lake build` 通过（现状：未校准，必然有漂移）
-- [ ] 待校准清单逐条写入 `proofs/API-NOTES.md`（§4.1/4.2/4.3/5.2/6.1/6.2/7.3 相关 lemma 名）
+- [x] 安装 Lean 工具链（`leanprover/lean4:v4.17.0` 直接解包于 `.toolchain/`，沙箱无网改用 ghproxy 拉 GitHub release 资产）
+- [x] `lake exe cache get` 拉 mathlib 缓存（CDN，6296 文件）
+- [x] 确认/修正 `lean-toolchain` 与 `lakefile.toml` 的 mathlib rev（保持 `v4.17.0`；lakefile 改为 Lake 5.0.0 TOML 格式）
+- [x] 全部骨架语句 `lake build` 通过（8/8 模块；仅剩骨架 `by sorry`，属预期）
+- [x] 待校准清单逐条写入 `proofs/API-NOTES.md`（语句层已勾选，证明层留待各 Sprint）
 
 ## M1 — 锥形交叉代数内核（TwoState.lean, Branching.lean；属主 prover_m1）
 

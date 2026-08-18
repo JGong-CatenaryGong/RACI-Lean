@@ -1,3 +1,8 @@
 .lake/
 build/
 lean_packages/
+.toolchain/
+.cache/
+.conda-pkgs/
+.conda-envs/
+.lean-env/

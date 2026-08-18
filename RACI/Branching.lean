@@ -13,16 +13,22 @@ import RACI.TwoState
 -/
 
 open TwoState
+open Module
+
+variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 /-- 简并条件映射 F(x) = (a(x) - d(x), b(x)) 的 fderiv -/
 noncomputable def F (M : TwoState X) (x : X) : X →L[ℝ] (ℝ × ℝ) :=
   fderiv ℝ (fun y => (TwoState.a M y - TwoState.d M y, TwoState.b M y)) x
 
-/-- M1.3：branching space（ker F 的正交补）维数为 2（线性层的余维 2；plan §4.3） -/
+/-- M1.3：branching space（ker F 的正交补）维数为 2（线性层的余维 2；plan §4.3）
+    plan §4.5 风险回退：把 F 作为任意连续线性映射陈述（`F' : Y →L[ℝ] (ℝ × ℝ)`）；
+    `ᗮ` 正交补需要 `[InnerProductSpace ℝ Y]`，故在 Y 上以 `InnerProductSpace` 提供范数结构，
+    避免与 `[NormedSpace ℝ Y]` 的实例菱形。fderiv 版（上方 `F`）保留，Sprint 5 单独证 `F = fderiv ...`。 -/
 theorem finrank_branching_eq_two
-    (M : TwoState X) [FiniteDimensional ℝ X]
-    (x : X) (hreg : Function.Surjective (F M x)) :
-    finrank ℝ (LinearMap.ker (F M x))ᗮ = 2 := by
+    {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
+    (F' : Y →L[ℝ] (ℝ × ℝ)) (hreg : Function.Surjective F') :
+    finrank ℝ (LinearMap.ker F')ᗮ = 2 := by
   sorry
 
 /-- 线性化两态矩阵：g 方向对角差，h 方向耦合（plan §4.4） -/

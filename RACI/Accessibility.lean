@@ -13,6 +13,8 @@ BlockedBelow 对所有 ε 成立与否由 prover_m2 按 plan §5.3 注处理。
 
 open TwoState
 
+variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+
 namespace RACI
 
 /-- 从 Franck-Condon 区域（fc）到 CI 的可容许连续路径（plan §2.3） -/

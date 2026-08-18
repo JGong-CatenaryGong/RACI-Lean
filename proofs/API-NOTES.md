@@ -11,20 +11,50 @@
 
 ## 待校准清单（Sprint 0 必查；名字以当前 mathlib 为准，plan.md §10.5）
 
-- [ ] `Matrix.IsSymm` — TwoState.h_symm 字段类型（plan §2.2）
-- [ ] 矩阵字面量 `!![ ... ]`（`Matrix.of`）语法与下标访问 `M 0 0`（plan §4.4）
-- [ ] `sq_nonneg` / `sq_eq_zero_iff` / `mul_nonneg` / `sub_eq_zero`（plan §4.1）
-- [ ] `Real.sqrt_eq_zero_of_nonneg` / `Real.sqrt_sq_eq_abs`（plan §4.2/§4.4）
-- [ ] `LinearMap.rank_range_add_rank_ker` / `LinearMap.rank_eq_of_surjective`（plan §4.3）
-- [ ] `finrank ℝ (ℝ × ℝ) = 2` 相关：`finrank_prod` / `finrank_self`（plan §4.3）
-- [ ] 正交补维数：`finrank_add_finrank_orthogonal` / `Submodule.finrank_add_finrank_orthogonal`（plan §4.3）
-- [ ] `intermediate_value_Icc` / `intermediate_value_uIcc`（plan §5.2）
-- [ ] `exp_strictMono`（旧名 `strictMono_exp`）（plan §6.1）
-- [ ] `sq_lt_sq` / `sq_lt_sq₀`（plan §6.2）
-- [ ] `one_div_lt_one_div_of_lt` / `inv_lt_inv_of_lt`（plan §6.4）
-- [ ] `csInf` 特征引理：`csInf_le` / `le_csInf` / `csInf_eq_of_forall_ge_of_forall_gt_exists`（plan §7.3）
-- [ ] `sInf (Set ℝ)` 记号与 `(fun θ => |θ|) '' allowed`（plan §7.3）
+- [x] `Matrix.IsSymm` — TwoState.h_symm 字段类型（plan §2.2）— 语句编译通过，名字未变
+- [x] 矩阵字面量 `!![ ... ]`（`Matrix.of`）语法与下标访问 `M 0 0`（plan §4.4）— 语句编译通过
+- [ ] `sq_nonneg` / `sq_eq_zero_iff` / `mul_nonneg` / `sub_eq_zero`（plan §4.1）— 证明层，Sprint 2 查
+- [ ] `Real.sqrt_eq_zero_of_nonneg` / `Real.sqrt_sq_eq_abs`（plan §4.2/§4.4）— 证明层，Sprint 2/5 查
+- [ ] `LinearMap.rank_range_add_rank_ker` / `LinearMap.rank_eq_of_surjective`（plan §4.3）— 证明层，Sprint 5 查
+- [x] `finrank ℝ (ℝ × ℝ) = 2` 相关（plan §4.3）— `finrank` 需 `open Module`（本名 `Module.finrank`）
+- [x] 正交补维数（plan §4.3）— `ᗮ` = `Submodule.orthogonal`，需 `[InnerProductSpace ℝ E]`（见记录 1）
+- [ ] `intermediate_value_Icc` / `intermediate_value_uIcc`（plan §5.2）— 证明层，Sprint 3 查
+- [ ] `exp_strictMono`（旧名 `strictMono_exp`）（plan §6.1）— 证明层，Sprint 1 查
+- [ ] `sq_lt_sq` / `sq_lt_sq₀`（plan §6.2）— 证明层，Sprint 1 查
+- [ ] `one_div_lt_one_div_of_lt` / `inv_lt_inv_of_lt`（plan §6.4）— 证明层，Sprint 1 查
+- [ ] `csInf` 特征引理（plan §7.3）— 证明层，Sprint 6 查
+- [x] `sInf (Set ℝ)` 记号与 `(fun θ => |θ|) '' allowed`（plan §7.3）— 语句编译通过
 
 ## 校准记录
 
-（暂无 — Sprint 0 从这里开始；格式见上）
+## 2026-08-19 — Sprint 0 语句校准 — lead — 结论见下
+
+（探针：`proofs/probes/sprint0-calibration.lean`；`lake build` 已全绿）
+
+1. **`finrank` 需 `open Module`**。`finrank` 本名 `Module.finrank`，不在根命名空间；
+   `#check Module.finrank` → `(R M) [Semiring R] [AddCommMonoid M] [Module R M] : ℕ`。
+   `RACI/Branching.lean` 已加 `open Module`。
+
+2. **正交补记号 `ᗮ` = `Submodule.orthogonal`**，签名
+   `{𝕜 E} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) : Submodule 𝕜 E`。
+   需要 `[InnerProductSpace ℝ E]`（`InnerProductSpace` 不提供 `NormedAddCommGroup`，需单独给）。
+
+3. **M1.3 实例菱形**：`[NormedSpace ℝ X]` 与 `[InnerProductSpace ℝ X]` 并存会得到两个
+   `Module ℝ X` 实例，`LinearMap.ker` 的 `SemilinearMapClass` 合成失败
+   （"failed to synthesize SemilinearMapClass"）。解法（已落 Branching.lean）：
+   用独立类型变量 `{Y} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]`，
+   范数结构由 `InnerProductSpace.toNormedSpace` 唯一派生。
+
+4. **`LinearMap.ker F`（`F : X →L[ℝ] (ℝ × ℝ)`）隐式强制可用**（结果 `Submodule ℝ X`）；
+   但 `F.ker` 字段记法无效（"invalid field notation"）。
+
+5. **Lake 5.0.0 TOML 格式**（`lakefile.toml`）：不再用 `[package]` 段；顶层 `name`/`version`；
+   `[[require]]` 用 `scope = "leanprover-community"`（`git = "..."` 已废弃），报错
+   "missing required key: name"。见 `lakefile.toml`。
+
+6. **语句骨架缺失 `variable` 声明**：`Accessibility.lean`、`Branching.lean` 原样使用 `X`
+   但未声明（`variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]`），已补齐。
+
+7. **mathlib 缓存**：`lake exe cache get` 从 CDN（`lakecache.blob.core.windows.net/mathlib4` 等）
+   下载 6296 个 olean 文件成功；ProofWidgets 云 release 走 GitHub（`releaseRepo`），
+   沙箱内需 ghproxy 代理 + 拉取 release tag（`v0.0.52`）方可完成（见 `proofs/scripts/bootstrap-mathlib.py`）。
