@@ -15,10 +15,13 @@ namespace RACI
 noncomputable def lzProbability (c a : ℝ) : ℝ :=
   Real.exp (-(c * a))
 
-/-- M3.1：抽象指数函数反单调（exp_strictMono；plan §6.1） -/
+/-- M3.1：抽象指数函数反单调（`Real.exp_strictMono`；plan §6.1，API-NOTES 记录 8） -/
 theorem lz_antitone (hc : 0 < c) {a b : ℝ} (hab : a < b) :
     lzProbability c b < lzProbability c a := by
-  sorry
+  have h1 : c * a < c * b := mul_lt_mul_of_pos_left hab hc
+  have h2 : -(c * b) < -(c * a) := neg_lt_neg h1
+  have h3 := Real.exp_strictMono h2
+  simpa [lzProbability] using h3
 
 /-- M3.2：LZ 概率关于能隙平方反单调（plan §6.2；`0 < c0` 为显式前提） -/
 theorem lz_probability_antitone_in_gap
