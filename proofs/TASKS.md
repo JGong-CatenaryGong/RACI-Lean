@@ -46,11 +46,11 @@
 
 - [x] quantumYield_strictMono_of_knr_lt — RACI/Jablonski.lean — prover_m4 — done — plan §7.1；commit 088be40
 - [x] raci_emission_enhancement — RACI/Jablonski.lean — prover_m4 — done — plan §7.2；commit 8c1a902
-- [ ] accessGap_univ — RACI/Main.lean — prover_m4 — todo — plan §7.3 L1（sInf）
-- [ ] accessGap_allowed — RACI/Main.lean — prover_m4 — todo — plan §7.3 L2
-- [ ] accessGap_lt — RACI/Main.lean — prover_m4 — todo — plan §7.3 L3
-- [ ] torsion_knr_lt — RACI/Main.lean — prover_m4 — todo — plan §7.4
-- [ ] torsion_raci_emission_enhancement — RACI/Main.lean — prover_m4 — todo — plan §7.5；`#print axioms` 干净
+- [x] accessGap_univ — RACI/Main.lean — prover_m4 — done — plan §7.3 L1（sInf）；commit 67e6014
+- [x] accessGap_allowed — RACI/Main.lean — prover_m4 — done — plan §7.3 L2；commit 38cbeae
+- [x] accessGap_lt — RACI/Main.lean — prover_m4 — done — plan §7.3 L3；commit abf0b58
+- [x] torsion_knr_lt — RACI/Main.lean — prover_m4 — done — plan §7.4；commit a2c7960
+- [x] torsion_raci_emission_enhancement — RACI/Main.lean — prover_m4 — done — plan §7.5；`#print axioms` 干净；commit dd1f954
 
 ## 依赖图（并行边界，plan.md §8）
 
@@ -88,3 +88,8 @@ M4.1 quantumYield_strictMono_of_knr_lt ─► M4.2 raci_emission_enhancement ─
 - 2026-08-19 / RACI/Branching.lean / linearized_gap_pos / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 2524f2c — 同上
 - 2026-08-19 / RACI/Branching.lean / finrank_branching_eq_two / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 539429e — 同上
 - 2026-08-19 / RACI/Branching.lean / finrank_branching_eq_two_explicit（+Fex_surjective）/ lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 1e97129 — 同上
+- 2026-08-19 / RACI/Main.lean / RACI.accessGap_univ / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 67e6014 — 同上
+- 2026-08-19 / RACI/Main.lean / RACI.accessGap_allowed / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / 38cbeae — 同上
+- 2026-08-19 / RACI/Main.lean / RACI.accessGap_lt / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / abf0b58 — 同上
+- 2026-08-19 / RACI/Main.lean / RACI.torsion_knr_lt / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / a2c7960 — 同上
+- 2026-08-19 / RACI/Main.lean / RACI.torsion_raci_emission_enhancement / **check.sh --strict PASS（全项目无占位证明、无自定义 axiom）**；axioms=[propext, Classical.choice, Quot.sound] / dd1f954 — 同上（**M1–M4 全部完成**）

@@ -22,7 +22,7 @@
 - [x] `exp_strictMono`（旧名 `strictMono_exp`）（plan §6.1）— **已漂移**：现名 `Real.exp_strictMono : StrictMono Real.exp`（见记录 8）
 - [x] `sq_lt_sq` / `sq_lt_sq₀`（plan §6.2）— `sq_lt_sq : a ^ 2 < b ^ 2 ↔ |a| < |b|` 仍在；`sq_lt_sq₀` 不存在
 - [x] `one_div_lt_one_div_of_lt` / `inv_lt_inv_of_lt`（plan §6.4）— 两个都在（签名见记录 8）
-- [ ] `csInf` 特征引理（plan §7.3）— 证明层，Sprint 6 查
+- [x] `csInf` 特征引理（plan §7.3）— 见记录 15（用 `le_csInf` + `csInf_le` + `le_antisymm`）
 - [x] `sInf (Set ℝ)` 记号与 `(fun θ => |θ|) '' allowed`（plan §7.3）— 语句编译通过
 
 ## 校准记录
@@ -121,3 +121,18 @@
     （"failed to synthesize SemilinearMapClass"）。解法：显式实例的定义域改用
     `EuclideanSpace ℝ (Fin 2)`（其范数结构由 `InnerProductSpace` 唯一派生，无竞争实例），
     `Fex v = (2·v 0, v 1)`；`cont` 字段用 `fun_prop`（`continuity` 在此 Pi 型上触发 aesop 重建 bug）。
+
+## 2026-08-19 — M4.3–M4.5 证明层 API（Sprint 6，M1–M4 收官） — lead — 结论见下
+
+15. **sInf 特征引理**（mathlib v4.17.0）：plan §7.3 提到的
+    `csInf_eq_of_forall_ge_of_forall_gt_exists` / `sInf_eq_of_forall_ge_of_forall_gt_exists` **均不存在**。
+    用双边夹逼代替：
+    - `le_csInf (h₁ : s.Nonempty) (h₂ : ∀ b ∈ s, a ≤ b) : a ≤ sInf s` ✓
+    - `csInf_le (h₁ : BddBelow s) (h₂ : a ∈ s) : sInf s ≤ a` ✓
+    - `le_antisymm (csInf_le hbdd h0in) (le_csInf ⟨0, h0in⟩ hnonneg)` 得 `sInf s = a`。
+    `accessGap_univ` 用 `0`（`abs_nonneg`、`⟨0, by simp⟩`），`accessGap_allowed` 用 `δ`
+    （`le_abs_self δ` 与 `abs_of_pos hδ`）。
+16. **M4.5 主定理**：`positivity` 对 `0 ≤ barrierRate A β _` 不生效（不自动展开用户定义），
+    改为 `unfold barrierRate; exact mul_nonneg hA.le (le_of_lt (Real.exp_pos _))`；
+    注意 `raci_emission_enhancement` 的前提顺序：第 4 个目标是 `knr_free`（= accessGap Set.univ），
+    第 5 个才是 `knr_agg`（= accessGap (Allowed δ)），别写反。
