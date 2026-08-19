@@ -9,7 +9,7 @@
 - `PROOFSYSTEM.md` — 多 agent 证明系统的运行手册（角色、协议、生命周期）。
 - `proofs/TASKS.md` — 任务板，**状态唯一真源**；动手前先认领任务。
 - `proofs/API-NOTES.md` — mathlib API 校准日志；不确定的 lemma 名先查这里。
-- `RACI/` — Lean 工程。语句骨架已就位（`by sorry`），先校准语句、再补证明。
+- `RACI/` — Lean 工程。M1–M4、M1*、M6 已证明；M4+ 竞争比推广位于 `RACI/JablonskiRatios.lean`。
 
 铁律（plan.md §10）：
 

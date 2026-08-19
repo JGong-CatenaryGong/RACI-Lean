@@ -6,3 +6,12 @@ lean_packages/
 .conda-pkgs/
 .conda-envs/
 .lean-env/
+
+
+# TPE computations and verification (not pushed)
+calculations/
+paper_figures/
+paper_outline.md
+backups/
+.office-uploads/
+*.tar.gz

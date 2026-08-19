@@ -2,6 +2,7 @@ import Mathlib
 import RACI.Torsion
 import RACI.Rates.Barrier
 import RACI.Jablonski
+import RACI.JablonskiRatios
 
 /-!
 # RACI M4 — Main：RACI 模板定理 + torsion-gap 实例
@@ -78,4 +79,41 @@ theorem torsion_raci_emission_enhancement
   · unfold barrierRate
     exact mul_nonneg hA.le (le_of_lt (Real.exp_pos (-(β * accessGap (Allowed δ)))))
 
+
+/-- M4.5+：广义 torsion-RACI 实例（M4+ 通道竞争版）。
+    不要求 kr_agg = kr_free；只要求 CI 通道竞争比下降。 -/
+theorem torsion_raci_emission_enhancement_general
+    {A β δ kr_free kr_agg : ℝ}
+    (hA : 0 < A)
+    (hkr_free : 0 < kr_free) (hkr_agg : 0 < kr_agg)
+    (hratio : barrierRate A β (accessGap (Allowed δ)) / kr_agg <
+                barrierRate A β (accessGap Set.univ) / kr_free) :
+    quantumYield kr_agg (barrierRate A β (accessGap (Allowed δ))) >
+      quantumYield kr_free (barrierRate A β (accessGap Set.univ)) := by
+  apply raci_emission_enhancement_general
+  · exact hkr_free
+  · exact hkr_agg
+  · unfold barrierRate
+    exact mul_nonneg hA.le (le_of_lt (Real.exp_pos (-(β * accessGap Set.univ))))
+  · unfold barrierRate
+    exact mul_nonneg hA.le (le_of_lt (Real.exp_pos (-(β * accessGap (Allowed δ)))))
+  · exact hratio
+
+/-- M4.5+ 充分条件版：若 kr_agg ≥ kr_free，则原 knr 下降结论已足够。 -/
+theorem torsion_raci_emission_enhancement_of_kr_le
+    {A β δ kr_free kr_agg : ℝ}
+    (hA : 0 < A) (hβ : 0 < β) (hδ : 0 < δ)
+    (hkr_free : 0 < kr_free) (hkr_agg : 0 < kr_agg)
+    (hkr_le : kr_free ≤ kr_agg) :
+    quantumYield kr_agg (barrierRate A β (accessGap (Allowed δ))) >
+      quantumYield kr_free (barrierRate A β (accessGap Set.univ)) := by
+  apply quantumYield_gt_of_knr_lt_of_kr_le hkr_free hkr_agg
+  · unfold barrierRate
+    exact mul_nonneg hA.le (le_of_lt (Real.exp_pos (-(β * accessGap Set.univ))))
+  · unfold barrierRate
+    exact mul_nonneg hA.le (le_of_lt (Real.exp_pos (-(β * accessGap (Allowed δ)))))
+  · exact hkr_le
+  · exact torsion_knr_lt hA hβ hδ
+
 end RACI
+

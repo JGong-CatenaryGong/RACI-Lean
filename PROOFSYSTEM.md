@@ -16,11 +16,11 @@ M1–M4 证明。系统以 DSH agent preset `raci-proof` 形式交付（从 `sta
 ```bash
 # 0) 一次性：Lean 工具链（Sprint 0）
 curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
-cd /home/jgong/study/proj/ChemLean
+cd .
 lake exe cache get          # 拉 mathlib 预编译缓存（数 GB，一次即可）
 
 # 1) 打开 DSH Web (http://127.0.0.1:3080)，新建会话
-#    选择 preset: RACI Proof System，工作区: /home/jgong/study/proj/ChemLean
+#    选择 preset: RACI Proof System，工作区: 项目根目录
 # 2) 对 lead 说："启动 RACI 证明系统，从 Sprint 0 开始"
 ```
 

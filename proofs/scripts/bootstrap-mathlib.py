@@ -11,7 +11,8 @@ import os
 import subprocess
 import sys
 
-ROOT = "/home/jgong/study/proj/ChemLean"
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parents[2])
 PKGDIR = os.path.join(ROOT, ".lake", "packages")
 MATHLIB_REV = "v4.17.0"
 

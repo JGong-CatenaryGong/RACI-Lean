@@ -108,3 +108,23 @@ M4.1 quantumYield_strictMono_of_knr_lt ─► M4.2 raci_emission_enhancement ─
 - 2026-08-19 / RACI/Main.lean / RACI.torsion_raci_emission_enhancement / **check.sh --strict PASS（全项目无占位证明、无自定义 axiom）**；axioms=[propext, Classical.choice, Quot.sound] / dd1f954 — 同上（**M1–M4 全部完成**）
 - 2026-08-19 / RACI/Seam.lean / RACI.conicalSet_locally_slice、conicalSet_local_codim_two、degeneracyMap_hasStrictFDerivAt_of_contDiffAt / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / bd8fc22 — 同上（**M1\* 完成**）
 - 2026-08-19 / RACI/GeometricPhase.lean / RACI.loopLowerVec_eigen、loopLowerVec_sq_sum、loop_monodromy、loop_gap / lake build OK；axioms=[propext, Classical.choice, Quot.sound] / e916d40 — 同上（**M6 完成**）
+
+## M4+ — 通道竞争推广（JablonskiRatios.lean, Main.lean；2026-08-19）
+
+动机：AIE 只需要 Φ_agg > Φ_sol，不需要 kr_agg = kr_sol。核心不变量是竞争比 knr/kr。
+
+- [x] quantumYield_sub_eq — RACI/JablonskiRatios.lean — done — 量子产率差值恒等式
+- [x] quantumYield_gt_iff_ratio_lt — RACI/JablonskiRatios.lean — done — Φ 增大 ⟺ knr/kr 下降
+- [x] quantumYield_gt_of_ratio_lt — RACI/JablonskiRatios.lean — done — 单向版本
+- [x] quantumYield_gt_of_knr_lt_of_kr_le — RACI/JablonskiRatios.lean — done — kr 不降时的充分条件
+- [x] raci_emission_enhancement_general — RACI/JablonskiRatios.lean — done — 广义 RACI 模板（不要求 kr 相等）
+- [x] competitionRatio / quantumYield_eq_inv_one_add_competitionRatio — done — 竞争比定义
+- [x] quantumYield_gt_iff_competitionRatio_lt — done — 竞争比判据
+- [x] competitionRatio_add — done — 通道分解 knr = kCI + kOther
+- [x] quantumYield_gt_of_channel_ratios — done — 通道竞争定理
+- [x] torsion_raci_emission_enhancement_general — RACI/Main.lean — done — 广义 torsion 实例
+- [x] torsion_raci_emission_enhancement_of_kr_le — RACI/Main.lean — done — kr 不降的充分实例
+
+验证：lake build 全绿；RACI.Main / RACI.JablonskiRatios 已纳入 defaultTargets。
+- [x] aie_iff_mul（先验 AIE 充要判据：Φ_agg>Φ_sol ⟺ knr_agg*kr_sol < knr_sol*kr_agg）— RACI/JablonskiRatios.lean — done — lake build OK；无 sorry/自定义 axiom
+- [x] aie_iff_knr_suppression_lt_kr_suppression（抑制因子形式：knr_agg/knr_sol < kr_agg/kr_sol）— RACI/JablonskiRatios.lean — done — lake build OK
